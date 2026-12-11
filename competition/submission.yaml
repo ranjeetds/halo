@@ -8,7 +8,7 @@ run: {"command": "sh -c 'set -eu; unset HALO_X_TOKEN_BUFFER HALO_X_TOKEN_BUFFER_
 optimization: {"category": "data-processing", "dataset": "HuggingFaceFW/fineweb-edu", "subset": "sample-10BT", "dataset_reason": "", "post": ""}
 finetune: {"checkpoint": "", "recipe": "", "command": "", "dataset": "", "dataset_code": "", "generated_with": [], "eval_command": "", "eval_data": "", "post": ""}
 partner: {"used": "Modal ran the official CPU16 comparisons, with interleaved repetitions and digests, and the native gang-scheduled two-node tests.", "url": "", "video": ""}
-final_review: false
+final_review: true
 trajectories: ["https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/bf3e98cba18dc2aef0017c8d94bef7d1fa464991/genesis-opt-gemma-trajectory.tar.gz"]
 builds_on: []
 writeup: "https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-gemma"
