@@ -81,7 +81,9 @@
     "video": ""
   },
   "final_review": true,
-  "trajectories": [],
+  "trajectories": [
+    "https://huggingface.co/datasets/Ranjeet/genesis-gemma-trajectories-sanitized/resolve/3a19ccffd5fd184e035fa97575fb947af0aabd46/genesis-gemma-sanitized-trajectories.tar.gz"
+  ],
   "builds_on": [
     "google/gemma-4-E2B-it at 4adf15748de9e1a0097b6274cee9c15836c41c37",
     "Python csv.DictReader documentation and standard library"
@@ -97,7 +99,7 @@
       "model": "gpt-6.2-sol"
     }
   ],
-  "notes": "The separate B200 six-process evaluation reproduced 46/96 and 74/96 under all three evaluation seeds. These are evaluation repetitions of one selected adapter. Post URL awaits explicit authorization.",
+  "notes": "The separate B200 six-process evaluation reproduced 46/96 and 74/96 under all three evaluation seeds. These are evaluation repetitions of one selected adapter.",
   "limitations": "Shared structural templates in the primary panels; zero exact accuracy across broader structures; retention measures constrained interfaces.",
   "extra": {
     "model": "google/gemma-4-E2B-it"
