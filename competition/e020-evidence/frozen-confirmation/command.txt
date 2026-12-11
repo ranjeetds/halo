@@ -1,0 +1,1 @@
+python scripts/benchmarks/reference/compare.py run muse-glimmer-30b-tokenization-cpu16 --base ee456596c03d1f5abf8b4b025c193981c44c8433 --repeats 3 --root /tmp/e009-reference.A3DTn2/cache --out /tmp/e009-reference.A3DTn2/official 

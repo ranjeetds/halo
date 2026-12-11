@@ -1,0 +1,25 @@
+muse-glimmer-30b-tokenization-cpu16: base ee456596c03d, head 9ee2877844f9
+CPU only: 16 map workers on CPUs 0-15
+point                   base text-tokens/s  head text-tokens/s  speedup  checks
+whole sample                   2,433,472.5         3,404,618.2    1.399  inputs ok, batch_digests ok, cold_launches ok, whole_launch ok
+gain (geometric mean over 1 of 1 points): 1.399 (+39.9%, 1 points outside noise)
+
+result:
+  metric: text-tokens per second over the whole pinned text sample, on 16 pinned CPUs
+  unit: text-tokens/s
+  repeats: 3
+  baseline: 2433472.5
+  value: 3404618.2
+  conditions: 'reference row muse-glimmer-30b-tokenization-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map
+    workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 3 interleaved
+    repeats per side, base ee456596c03d1f5abf8b4b025c193981c44c8433, gain 1.3991 (+39.91%): the geometric mean of the speedups
+    of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every
+    repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the
+    head''s warm-up launch: whole sample 77.4/64.0, 73.2. Seconds the head''s median saves in the clock and from launch to
+    exit: whole sample 11.8/13.4. The head''s warm-up launch in the clock over its measured median: whole sample 1.11. CPU
+    seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.60/0.64 by process tree, -/- by cgroup.'
+  points:
+  - label: whole sample
+    baseline: 2433472.5
+    value: 3404618.2
+
