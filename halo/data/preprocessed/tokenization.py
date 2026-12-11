@@ -22,6 +22,7 @@ from halo.data.completion_spans import (
 )
 from halo.data.conversation import TEMPLATE_COLUMN_KNOBS, reject_unsupported_media_parts, resolve_json_value
 from halo.data.pipeline.coordinated_map import coordinated_filter, coordinated_map, resolve_map_num_proc
+from halo.data.pipeline.native_token_buffer import accepted_native_text_batch, native_text_plan
 from halo.data.pipeline.rejected_rows import is_valid_example, report_rejected_rows
 from halo.data.pipeline.text_rows import build_chat_row_processor, build_text_row_processor, text_render_kwargs
 from halo.data.pipeline.vlm_rows import build_vlm_history
@@ -251,14 +252,28 @@ def tokenize_dataset(
     workers = resolve_map_num_proc(config.num_proc)
     if config.mode == "text" and config.text_field in dataset.column_names and len(dataset):
         output_features = Features({"input_ids": List(Value("int32")), "attention_mask": List(Value("int8"))})
+        native = native_text_plan(tokenizer, config, dataset)
+        if native is None:
+            source = dataset
+            batch = functools.partial(_accepted_text_batch, text_field=config.text_field, process=process)
+            native_cache = {}
+        else:
+            source = dataset.with_format("arrow")
+            batch = functools.partial(
+                accepted_native_text_batch, text_field=config.text_field, process=process, plan=native
+            )
+            native_cache = native.cache_metadata()
         tokenized = coordinated_map(
-            dataset,
-            functools.partial(_accepted_text_batch, text_field=config.text_field, process=process),
+            source,
+            batch,
             desc=f"tokenizing and filtering {split_name}", num_proc=workers, batched=True,
             features=output_features, remove_columns=list(dataset.column_names),
             cache_key_extras={"fused_text": 1, "packed_input": config.pack_sequences,
-                              "append_eos": config.append_eos, "max_length": config.max_length},
+                              "append_eos": config.append_eos, "max_length": config.max_length,
+                              **native_cache},
         )
+        if native is not None:
+            tokenized = tokenized.with_format(None)
         if not len(tokenized):
             raise ValueError(
                 f"Every example in the '{split_name}' split was dropped during tokenization "
