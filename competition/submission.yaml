@@ -73,18 +73,15 @@
     "generated_with": [],
     "eval_command": "bash research/e021/gemma_release/final-eval.sh",
     "eval_data": "https://github.com/ranjeetds/halo/blob/ft-gemma/research/e021/gemma_release/EVALUATION-LOCATOR.md",
-    "post": ""
+    "post": "https://x.com/ranjeetrdhumal/status/2131308219024957447"
   },
   "partner": {
     "used": "Modal hosted native Halo training, artifact persistence and the final six-process B200 evaluation. Firecrawl sourced canonical DictReader documentation informing 160 of 320 verified training rows. Lovable implements the six-workflow GENESIS Performance Laboratory, including the selected Gemma evidence review and reproducibility demonstrations.",
     "url": "https://pixel-perfect-replay-23075.lovable.app",
     "video": ""
   },
-  "final_review": false,
-  "trajectories": [
-    "https://huggingface.co/datasets/Ranjeet/genesis-halo-trajectories/resolve/c9ad1aff0d3ebe311dfe185236249c3b87daba40/genesis-shared-parent-original-sessions.tar.gz",
-    "https://huggingface.co/datasets/Ranjeet/genesis-halo-trajectories/resolve/c9ad1aff0d3ebe311dfe185236249c3b87daba40/genesis-gemma-posttraining-support-original-sessions.tar.gz"
-  ],
+  "final_review": true,
+  "trajectories": [],
   "builds_on": [
     "google/gemma-4-E2B-it at 4adf15748de9e1a0097b6274cee9c15836c41c37",
     "Python csv.DictReader documentation and standard library"
