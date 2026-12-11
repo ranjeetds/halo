@@ -10,4 +10,4 @@ Fuse text tokenization and row acceptance in one typed Arrow map. Preserve the t
 sh -c 'unset HALO_X_TOKEN_BUFFER HALO_X_TOKEN_BUFFER_LIB HALO_X_BFD_BITSET; exec python scripts/benchmarks/reference/compare.py measure inkling2-small-tokenization-cpu16 --root "$(mktemp -d)"'
 ```
 
-Modal hosted native CPU16 measurements. White Circle supplies the unchanged official reference kit. The tested path keeps both optional experimental features disabled. Native packed parity remains pending.
+Modal hosted native CPU16 measurements. White Circle supplies the unchanged official reference kit. The tested path keeps both optional experimental features disabled. The native 100,000-row packed replay matched all token IDs, pack boundaries and saved Arrow bytes across stock, frozen and the successor.

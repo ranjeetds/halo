@@ -1,0 +1,3 @@
+{"observed_gain": 1.374481071636416, "receipt": "stock-result.json", "stage": "official stock tokenization"}
+{"observed_gain": 1.1404905350614651, "receipt": "frozen-result.json", "stage": "frozen-relative tokenization"}
+{"exact": true, "receipt": "native-packed-parity.json", "stage": "native stock/frozen/successor packed correctness"}
