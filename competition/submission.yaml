@@ -3,7 +3,8 @@
   "track": "ft-gemma",
   "partner_tracks": [
     "modal",
-    "firecrawl"
+    "firecrawl",
+    "lovable"
   ],
   "title": "GENESIS DictReader contract learning",
   "description": "Native Halo SFT on 320 executable-verified CSV extraction messages.",
@@ -75,8 +76,8 @@
     "post": ""
   },
   "partner": {
-    "used": "Modal hosted native Halo training, artifact persistence and the final six-process B200 evaluation. Firecrawl sourced canonical DictReader documentation informing 160 of 320 verified training rows.",
-    "url": "",
+    "used": "Modal hosted native Halo training, artifact persistence and the final six-process B200 evaluation. Firecrawl sourced canonical DictReader documentation informing 160 of 320 verified training rows. Lovable implements the six-workflow GENESIS Performance Laboratory, including the selected Gemma evidence review and reproducibility demonstrations.",
+    "url": "https://pixel-perfect-replay-23075.lovable.app",
     "video": ""
   },
   "final_review": false,

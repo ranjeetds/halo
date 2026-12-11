@@ -9,3 +9,7 @@ The pinned Google Gemma base uses Apache 2.0. Python documentation supplied the 
 ### Cold training reproduction
 
 The exact command completed in 137.548231 seconds on one B200, measured from process start before the dataset export through SFT exit and checkpoint write. The export contained 320 rows, the run completed 64 optimizer updates and the reproduced adapter digest matched the original selected artifact. The original qualified adapter remains the submitted model.
+
+### Platforms used
+
+Lovable implements the six-workflow GENESIS Performance Laboratory, including the selected Gemma evidence review and reproducibility demonstrations. [Demonstration](https://pixel-perfect-replay-23075.lovable.app).
