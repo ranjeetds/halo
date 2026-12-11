@@ -1,0 +1,97 @@
+{
+  "run_id": "gemma-final-20261210-a",
+  "worker_seconds": 120.23770918599999,
+  "staging_seconds": 9.02494968,
+  "results": {
+    "base-13877": {
+      "n": 96,
+      "valid": 96,
+      "correct": 46,
+      "changes_from_first": {
+        "output": 0,
+        "valid": 0,
+        "correct": 0
+      },
+      "model_load_seconds": 3.4317434979999994,
+      "generation_seconds": 9.449584504000004,
+      "evaluator_seconds": 13.29301709,
+      "peak_allocated_bytes": 10479777792,
+      "raw_sha256": "c4a3ed1cac1e3427f7897060904fd1a5d57eaa038814a9ba0cc5990bdd8ded88"
+    },
+    "base-209179": {
+      "n": 96,
+      "valid": 96,
+      "correct": 46,
+      "changes_from_first": {
+        "output": 0,
+        "valid": 0,
+        "correct": 0
+      },
+      "model_load_seconds": 2.8467869900000053,
+      "generation_seconds": 3.9519087679999956,
+      "evaluator_seconds": 6.9028429350000025,
+      "peak_allocated_bytes": 10481638912,
+      "raw_sha256": "fc676ef743e12217c7c8a3aec359759fb45d90b1d30c73dd422a47fdf8ac52c5"
+    },
+    "base-592389": {
+      "n": 96,
+      "valid": 96,
+      "correct": 46,
+      "changes_from_first": {
+        "output": 0,
+        "valid": 0,
+        "correct": 0
+      },
+      "model_load_seconds": 2.634171686000002,
+      "generation_seconds": 4.379729490999978,
+      "evaluator_seconds": 7.119709669000002,
+      "peak_allocated_bytes": 10481638912,
+      "raw_sha256": "7bff8e323460a4bbdebfacf5e8a076f13a887efeac8bae4dd689cdb613872d40"
+    },
+    "adapter-13877": {
+      "n": 96,
+      "valid": 96,
+      "correct": 74,
+      "changes_from_first": {
+        "output": 0,
+        "valid": 0,
+        "correct": 0
+      },
+      "model_load_seconds": 2.8632439000000005,
+      "generation_seconds": 3.4311474849999968,
+      "evaluator_seconds": 7.550386149000005,
+      "peak_allocated_bytes": 10489987584,
+      "raw_sha256": "d163eadca6205040e61ec3464b48eb425db8f728daa7605808bbe8206c77ab2b"
+    },
+    "adapter-209179": {
+      "n": 96,
+      "valid": 96,
+      "correct": 74,
+      "changes_from_first": {
+        "output": 0,
+        "valid": 0,
+        "correct": 0
+      },
+      "model_load_seconds": 2.791574165,
+      "generation_seconds": 3.439565174000009,
+      "evaluator_seconds": 7.294432784999998,
+      "peak_allocated_bytes": 10489007616,
+      "raw_sha256": "1770b07abd87d20a1ad9138568bf21c1efcaaf83cf7aae3c0aa58a1c758fea20"
+    },
+    "adapter-592389": {
+      "n": 96,
+      "valid": 96,
+      "correct": 74,
+      "changes_from_first": {
+        "output": 0,
+        "valid": 0,
+        "correct": 0
+      },
+      "model_load_seconds": 3.134971696000008,
+      "generation_seconds": 3.630339019999994,
+      "evaluator_seconds": 7.9256023949999985,
+      "peak_allocated_bytes": 10489007616,
+      "raw_sha256": "35f406701300fbee48d97babce22ca4cfe74e01b561e903b583746165bf26ec8"
+    }
+  }
+}
