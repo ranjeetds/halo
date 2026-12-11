@@ -1,0 +1,99 @@
+{
+  "rows": [
+    {
+      "track": "opt-inkling",
+      "row": "inkling2-small-tokenization-cpu16",
+      "status": "Qualified primary",
+      "qualified": true,
+      "registered": {
+        "base": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+        "selected": "7c6c00cef7d5d6f6e9525a671e18f2b7ffbb4c09",
+        "model": {
+          "id": "thinkingmachines/Inkling-2-Small",
+          "revision": "885d78bfca61a7e9a498e33cfa7ad35850533b8c"
+        },
+        "kit_tree": "09c8f4c1b06a672e3583e3a4d0c115b70b0c533e",
+        "halo_tree": "7d5ba59b6f4dee5bc2526cf8aa6e3fa9f293e6c0",
+        "patch_sha256": "483e678a772fd84be742d5385be43bbffa5a018df270e3c3c3a14c4f7b6cbae2",
+        "row": "inkling2-small-tokenization-cpu16"
+      },
+      "measurements": [
+        "+18.94%"
+      ]
+    },
+    {
+      "track": "opt-inkling",
+      "row": "inkling2-small-data-processing-cpu16",
+      "status": "Single allocation · neutral",
+      "qualified": false,
+      "registered": {
+        "row": "inkling2-small-data-processing-cpu16",
+        "track": "opt-inkling",
+        "selected": "7c6c00cef7d5d6f6e9525a671e18f2b7ffbb4c09",
+        "base": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+        "model": {
+          "id": "thinkingmachines/Inkling-2-Small",
+          "revision": "885d78bfca61a7e9a498e33cfa7ad35850533b8c"
+        },
+        "dataset": {
+          "id": "HuggingFaceFW/fineweb-edu",
+          "config": "sample-10BT",
+          "split": "train",
+          "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+          "file": "sample/10BT/000_00000.parquet",
+          "rows": 100000,
+          "text_sha256": "387c4828c71b4461d730216b73216f3bd748445a3dada02bd49e5a1d554933c5"
+        },
+        "kit_tree": "09c8f4c1b06a672e3583e3a4d0c115b70b0c533e",
+        "halo_tree": "7d5ba59b6f4dee5bc2526cf8aa6e3fa9f293e6c0",
+        "patch_sha256": "483e678a772fd84be742d5385be43bbffa5a018df270e3c3c3a14c4f7b6cbae2",
+        "gain_multiplier_minimum": 1.05,
+        "require_outside_noise": true,
+        "require_official_checks": true,
+        "require_no_median_whole_launch_regression": true,
+        "cap_usd": "0.35",
+        "compute_bound_usd": "0.25320",
+        "evidence_egress_allowance_usd": "0.00125",
+        "worker_side_soft_deadline_seconds": 845,
+        "provider_timeout_seconds": 870
+      },
+      "allocations": [
+        {
+          "phase": "initial",
+          "status": "measured",
+          "advance": false,
+          "gain": 1.0,
+          "noise_threshold": 0.21389398489960082,
+          "base_rate": 2826.7752148349164,
+          "head_rate": 3331.4455142086154,
+          "unit": "rows",
+          "base_whole_launch_s": 64.3,
+          "head_whole_launch_s": 59.7,
+          "packed_or_tokenized_content_sha256": [
+            "c7415b4f7c9a5ecfc5215eed725aad72e4471a30d70e7b981e797b413b9676ed",
+            "c7415b4f7c9a5ecfc5215eed725aad72e4471a30d70e7b981e797b413b9676ed",
+            "c7415b4f7c9a5ecfc5215eed725aad72e4471a30d70e7b981e797b413b9676ed",
+            "c7415b4f7c9a5ecfc5215eed725aad72e4471a30d70e7b981e797b413b9676ed",
+            "c7415b4f7c9a5ecfc5215eed725aad72e4471a30d70e7b981e797b413b9676ed",
+            "c7415b4f7c9a5ecfc5215eed725aad72e4471a30d70e7b981e797b413b9676ed"
+          ],
+          "archive_sha256": "6ab54192a1d1b41168a12ded399c66f79df06d36e8100bde1da2296a24c57599",
+          "head_first": false,
+          "correctness_gates": {
+            "inputs": true,
+            "batch_digests": true,
+            "cold_launches": true,
+            "whole_launch": true
+          }
+        }
+      ],
+      "measurements": [
+        "initial · +0.00% · noise 21.39% · whole launch 64.3 → 59.7 s"
+      ]
+    }
+  ],
+  "production_tree": "7d5ba59b6f4dee5bc2526cf8aa6e3fa9f293e6c0",
+  "benchmark_kit_tree": "09c8f4c1b06a672e3583e3a4d0c115b70b0c533e",
+  "frozen_production": "7c6c00cef7d5d6f6e9525a671e18f2b7ffbb4c09",
+  "official_base": "b33183caa566f75af85d7d9d71b53f28ac91bd47"
+}
