@@ -13,7 +13,7 @@
     "config": "research/e021/gemma_release/sft.yaml",
     "gpus": 1,
     "hardware": "B200",
-    "minutes": null
+    "minutes": 2.292471
   },
   "result": {
     "metric": "Greedy exact extraction on the confirmation dataset",
