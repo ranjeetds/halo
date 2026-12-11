@@ -24,6 +24,7 @@ from datasets import fingerprint as hf_fingerprint
 from multiprocess.reduction import ForkingPickler
 from trl.data_utils import _pack_bfd, _pack_wrapped
 
+from halo.data.pipeline.bfd_bitset import pack_integer_table
 from halo.data.pipeline.map_cache_key import (
     map_cache_file_name,
     packed_cache_file_name,
@@ -520,11 +521,20 @@ def coordinated_map_and_filter(
     return filtered
 
 
-def _pack_batches(batch_starts: pa.Table, rows: Dataset, seq_length: int, strategy: str) -> pa.Table:
+def _pack_batches(
+    batch_starts: pa.Table, rows: Dataset, seq_length: int, strategy: str, *, bitset: bool = False
+) -> pa.Table:
     """Packed rows of each ``_PACK_BATCH_ROWS``-row batch from a ``batch_start``, packed alone as in TRL's map."""
     packer = _TRL_PACKERS[strategy]
     starts = batch_starts.column("batch_start").to_pylist()
-    return pa.concat_tables([packer(rows[start : start + _PACK_BATCH_ROWS], seq_length) for start in starts])
+    if not bitset:
+        return pa.concat_tables([packer(rows[start : start + _PACK_BATCH_ROWS], seq_length) for start in starts])
+    tables = []
+    for start in starts:
+        table = rows[start : start + _PACK_BATCH_ROWS]
+        packed = pack_integer_table(table, seq_length)
+        tables.append(packed if packed is not None else packer(table, seq_length))
+    return pa.concat_tables(tables)
 
 
 def coordinated_pack(
@@ -542,13 +552,16 @@ def coordinated_pack(
     operation_name = f"packing the {split} split"
     documents = dataset.remove_columns("attention_mask") if "attention_mask" in dataset.column_names else dataset
     # Wrapped rows once packed without ``seq_lengths``: a distinct name never serves those.
+    bitset = strategy == "bfd" and os.environ.get("HALO_X_BFD_BITSET") == "1"
     cache_strategy = "wrapped_documents" if strategy == "wrapped" else strategy
+    if bitset:
+        cache_strategy = "bfd_x_bitset_v1"
     cache_file_name = packed_cache_file_name(documents, cache_strategy, seq_length, split)
     # Workers split the map's input contiguously at any boundary, so its rows are the batches, never the documents.
     batch_starts = Dataset.from_dict({"batch_start": list(range(0, len(dataset), _PACK_BATCH_ROWS))})
     num_proc = max(1, min(num_proc, len(batch_starts)))  # no idle worker, and no datasets warning about one
     pack = functools.partial(
-        _pack_batches, rows=documents.with_format("arrow"), seq_length=seq_length, strategy=strategy
+        _pack_batches, rows=documents.with_format("arrow"), seq_length=seq_length, strategy=strategy, bitset=bitset
     )
     if _maps_in_workers(num_proc):
         pack = _PickledOnceCallable(pack, None, cache_file_name)
