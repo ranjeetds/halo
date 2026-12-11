@@ -1,0 +1,1 @@
+python scripts/benchmarks/reference/compare.py run gemma4-26b-a4b-data-processing-cpu16 --base 15cf8fbd4916681c0ec0102d3869e97dded75771 --repeats 3 --root /tmp/e009-reference.YX2t4h/cache --out /tmp/e009-reference.YX2t4h/official 
