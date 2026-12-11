@@ -1,0 +1,128 @@
+{
+  "rows": [
+    {
+      "track": "opt-gpt-oss",
+      "row": "gpt-oss-20b-tokenization-cpu16",
+      "status": "Qualified primary",
+      "qualified": true,
+      "registered": {
+        "base": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+        "selected": "e570272c9a5777bbed7a9e95a35044bab8dcbc84",
+        "model": {
+          "id": "openai/gpt-oss-20b",
+          "revision": "6cee5e81ee83917806bbde320786a8fb61efebee"
+        },
+        "kit_tree": "09c8f4c1b06a672e3583e3a4d0c115b70b0c533e",
+        "halo_tree": "08e61171529364ed250628e7d1b68d9494142b76",
+        "patch_sha256": "57f896d1abee23c7c371c195d1d4fb9bfa0fb1d98e9587db04464acb58f25061",
+        "row": "gpt-oss-20b-tokenization-cpu16"
+      },
+      "measurements": [
+        "+35.53%"
+      ]
+    },
+    {
+      "track": "opt-gpt-oss",
+      "row": "gpt-oss-20b-data-processing-cpu16",
+      "status": "Independently confirmed",
+      "qualified": true,
+      "registered": {
+        "row": "gpt-oss-20b-data-processing-cpu16",
+        "track": "opt-gpt-oss",
+        "selected": "e570272c9a5777bbed7a9e95a35044bab8dcbc84",
+        "base": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+        "model": {
+          "id": "openai/gpt-oss-20b",
+          "revision": "6cee5e81ee83917806bbde320786a8fb61efebee"
+        },
+        "dataset": {
+          "id": "HuggingFaceFW/fineweb-edu",
+          "config": "sample-10BT",
+          "split": "train",
+          "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+          "file": "sample/10BT/000_00000.parquet",
+          "rows": 100000,
+          "text_sha256": "387c4828c71b4461d730216b73216f3bd748445a3dada02bd49e5a1d554933c5"
+        },
+        "kit_tree": "09c8f4c1b06a672e3583e3a4d0c115b70b0c533e",
+        "halo_tree": "08e61171529364ed250628e7d1b68d9494142b76",
+        "patch_sha256": "57f896d1abee23c7c371c195d1d4fb9bfa0fb1d98e9587db04464acb58f25061",
+        "gain_multiplier_minimum": 1.05,
+        "require_outside_noise": true,
+        "require_official_checks": true,
+        "require_no_median_whole_launch_regression": true,
+        "cap_usd": "0.35",
+        "compute_bound_usd": "0.25320",
+        "evidence_egress_allowance_usd": "0.00125",
+        "worker_side_soft_deadline_seconds": 845,
+        "provider_timeout_seconds": 870
+      },
+      "allocations": [
+        {
+          "phase": "initial",
+          "status": "measured",
+          "advance": true,
+          "gain": 1.4412210845657945,
+          "noise_threshold": 0.06727926582855202,
+          "base_rate": 3289.040915668991,
+          "head_rate": 4740.235115661737,
+          "unit": "rows",
+          "base_whole_launch_s": 59.0,
+          "head_whole_launch_s": 49.0,
+          "packed_or_tokenized_content_sha256": [
+            "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+            "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+            "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+            "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+            "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+            "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f"
+          ],
+          "archive_sha256": "80207c10daeef1ed1055764abc4abd30f92f01afb4c67ccd72d66bf01d32a0e1",
+          "head_first": false,
+          "correctness_gates": {
+            "inputs": true,
+            "batch_digests": true,
+            "cold_launches": true,
+            "whole_launch": true
+          }
+        },
+        {
+          "phase": "confirmation",
+          "status": "measured",
+          "advance": true,
+          "gain": 1.5242663656884876,
+          "noise_threshold": 0.1243303776993884,
+          "base_rate": 3085.2770578797977,
+          "head_rate": 4702.784048156509,
+          "unit": "rows",
+          "base_whole_launch_s": 59.7,
+          "head_whole_launch_s": 46.6,
+          "packed_or_tokenized_content_sha256": [
+            "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+            "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+            "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+            "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+            "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f",
+            "9382032f05dafc72ba7ffa6eab679b73056873d8d2ef817dc4007985fd17982f"
+          ],
+          "archive_sha256": "57321b6306c4dd30d8b1563017eb19f02d6c324dd6e36fa8b371cb170d86bbe3",
+          "head_first": true,
+          "correctness_gates": {
+            "inputs": true,
+            "batch_digests": true,
+            "cold_launches": true,
+            "whole_launch": true
+          }
+        }
+      ],
+      "measurements": [
+        "initial · +44.12% · noise 6.73% · whole launch 59.0 → 49.0 s",
+        "confirmation · +52.43% · noise 12.43% · whole launch 59.7 → 46.6 s"
+      ]
+    }
+  ],
+  "production_tree": "08e61171529364ed250628e7d1b68d9494142b76",
+  "benchmark_kit_tree": "09c8f4c1b06a672e3583e3a4d0c115b70b0c533e",
+  "frozen_production": "e570272c9a5777bbed7a9e95a35044bab8dcbc84",
+  "official_base": "b33183caa566f75af85d7d9d71b53f28ac91bd47"
+}
