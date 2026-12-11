@@ -1,45 +1,23 @@
-# Submission
+# GENESIS · opt-mistral
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+Branch `opt-mistral` in the participant's public fork.
 
-## Track
+Team lead and solo participant: @ranjeetds. The participant acknowledgment is recorded on the registered private competition branch.
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+## Selected evidence
 
-## What changed and why
+Source revision `65c98b44f0ebf6c0bf080593df2c49dc975e9a0f` on official base `b33183caa566f75af85d7d9d71b53f28ac91bd47`. The exact model and reference row are `mistralai/Mistral-Small-4-119B-2603` and `mistral-small-4-data-processing-cpu16`.
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Baseline 4236.9 and candidate 5490.6 rows/s over 3 measured repeats. See the manifest and its linked receipts for the scope, checks and limitations.
 
-## Result
-
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
-
-## How to reproduce
+## Reproduction
 
 ```bash
-# the one command from run.command in submission.yaml
+python scripts/benchmarks/reference/compare.py measure mistral-small-4-data-processing-cpu16 --root "$(mktemp -d)"
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+## Attribution and platforms
 
-## What it builds on
+Halo and its official benchmark are upstream White Circle work. Model and dataset versions are pinned in the official reference row, under their respective upstream terms. Halo license notices are preserved. Coding agent: Codex (GPT-6).
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
-
-## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+Modal ran the CPU16 reference confirmation on isolated 16-core workers, with interleaved base and candidate processes and recorded digests and launch checks.

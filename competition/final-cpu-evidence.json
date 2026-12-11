@@ -1,0 +1,144 @@
+{
+  "rows": [
+    {
+      "track": "opt-mistral",
+      "row": "mistral-small-4-data-processing-cpu16",
+      "status": "Qualified primary",
+      "qualified": true,
+      "registered": {
+        "base": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+        "selected": "65c98b44f0ebf6c0bf080593df2c49dc975e9a0f",
+        "model": {
+          "id": "mistralai/Mistral-Small-4-119B-2603",
+          "revision": "a11f36bebf709121056b1dbcc943d1c6afbe494d"
+        },
+        "kit_tree": "09c8f4c1b06a672e3583e3a4d0c115b70b0c533e",
+        "halo_tree": "b9953d634bd771b0a405f28a82bb915f90604835",
+        "patch_sha256": "b60595b6f4e9ca731670610b84253a8586e1e672a9025d5b26efbcd11052c4e4",
+        "row": "mistral-small-4-data-processing-cpu16"
+      },
+      "measurements": [
+        "+29.59%"
+      ]
+    },
+    {
+      "track": "opt-mistral",
+      "row": "mistral-small-4-tokenization-cpu16",
+      "status": "Independently confirmed",
+      "qualified": true,
+      "registered": {
+        "row": "mistral-small-4-tokenization-cpu16",
+        "track": "opt-mistral",
+        "selected": "65c98b44f0ebf6c0bf080593df2c49dc975e9a0f",
+        "base": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+        "model": {
+          "id": "mistralai/Mistral-Small-4-119B-2603",
+          "revision": "a11f36bebf709121056b1dbcc943d1c6afbe494d"
+        },
+        "dataset": {
+          "id": "HuggingFaceFW/fineweb-edu",
+          "config": "sample-10BT",
+          "split": "train",
+          "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+          "file": "sample/10BT/000_00000.parquet",
+          "rows": 100000,
+          "text_sha256": "387c4828c71b4461d730216b73216f3bd748445a3dada02bd49e5a1d554933c5"
+        },
+        "kit_tree": "09c8f4c1b06a672e3583e3a4d0c115b70b0c533e",
+        "halo_tree": "b9953d634bd771b0a405f28a82bb915f90604835",
+        "patch_sha256": "b60595b6f4e9ca731670610b84253a8586e1e672a9025d5b26efbcd11052c4e4",
+        "gain_multiplier_minimum": 1.05,
+        "require_outside_noise": true,
+        "require_official_checks": true,
+        "require_no_median_whole_launch_regression": true,
+        "cap_usd": "0.35",
+        "compute_bound_usd": "0.25320",
+        "evidence_egress_allowance_usd": "0.00125",
+        "worker_side_soft_deadline_seconds": 845,
+        "provider_timeout_seconds": 870
+      },
+      "allocations": [
+        {
+          "phase": "initial",
+          "status": "measured",
+          "advance": true,
+          "gain": 1.2950730969575683,
+          "noise_threshold": 0.2456931170387639,
+          "base_rate": 3549490.6847128193,
+          "head_rate": 4596849.893673071,
+          "unit": "text-tokens",
+          "base_whole_launch_s": 58.7,
+          "head_whole_launch_s": 49.7,
+          "packed_or_tokenized_content_sha256": [
+            "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82",
+            "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82",
+            "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82",
+            "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82",
+            "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82",
+            "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82"
+          ],
+          "archive_sha256": "53cd483558e5b715a6b357fd24c3f887200b859b55ddd9cf66216b0eb16e9bcb",
+          "head_first": false,
+          "correctness_gates": {
+            "inputs": true,
+            "batch_digests": true,
+            "cold_launches": true,
+            "whole_launch": true
+          }
+        },
+        {
+          "phase": "confirmation",
+          "status": "runtime failure or missing archive",
+          "advance": false,
+          "head_first": true,
+          "correctness_gates": {}
+        },
+        {
+          "phase": "approved follow-up confirmation",
+          "status": "runtime failure, no verdict",
+          "advance": false,
+          "head_first": true,
+          "correctness_gates": {}
+        },
+        {
+          "phase": "confirmation",
+          "status": "measured",
+          "advance": true,
+          "gain": 1.311237090291123,
+          "noise_threshold": 0.10256807567738145,
+          "base_rate": 4615728.772344391,
+          "head_rate": 6052314.765021876,
+          "unit": "text-tokens",
+          "base_whole_launch_s": 39.9,
+          "head_whole_launch_s": 34.9,
+          "packed_or_tokenized_content_sha256": [
+            "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82",
+            "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82",
+            "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82",
+            "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82",
+            "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82",
+            "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82"
+          ],
+          "archive_sha256": "6676f136390135a40737280448d1cca8b8e645c1ddc27841f1c6de12b752aa29",
+          "head_first": true,
+          "correctness_gates": {
+            "inputs": true,
+            "batch_digests": true,
+            "cold_launches": true,
+            "whole_launch": true
+          }
+        }
+      ],
+      "measurements": [
+        "initial · +29.51% · noise 24.57% · whole launch 58.7 → 49.7 s",
+        "confirmation · runtime failure or missing archive",
+        "approved follow-up confirmation · runtime failure, no verdict",
+        "confirmation · +31.12% · noise 10.26% · whole launch 39.9 → 34.9 s"
+      ]
+    }
+  ],
+  "production_tree": "b9953d634bd771b0a405f28a82bb915f90604835",
+  "benchmark_kit_tree": "09c8f4c1b06a672e3583e3a4d0c115b70b0c533e",
+  "frozen_production": "65c98b44f0ebf6c0bf080593df2c49dc975e9a0f",
+  "official_base": "b33183caa566f75af85d7d9d71b53f28ac91bd47"
+}

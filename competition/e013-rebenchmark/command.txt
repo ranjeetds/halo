@@ -1,0 +1,1 @@
+python scripts/benchmarks/reference/compare.py run mistral-small-4-data-processing-cpu16 --base b33183caa566f75af85d7d9d71b53f28ac91bd47 --repeats 3 --root /tmp/e009-reference.H2ZTXA/cache --out /tmp/e009-reference.H2ZTXA/official 

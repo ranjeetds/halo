@@ -5,6 +5,9 @@ import logging
 from collections.abc import Callable
 from typing import Any
 
+import numpy as np
+import pyarrow as pa
+import pyarrow.compute as pc
 import torch
 from datasets import Dataset, Features
 from jinja2 import TemplateError
@@ -23,7 +26,12 @@ from halo.data.completion_spans import (
 from halo.data.conversation import TEMPLATE_COLUMN_KNOBS, reject_unsupported_media_parts, resolve_json_value
 from halo.data.pipeline.coordinated_map import coordinated_filter, coordinated_map, resolve_map_num_proc
 from halo.data.pipeline.rejected_rows import is_valid_example, report_rejected_rows
-from halo.data.pipeline.text_rows import build_chat_row_processor, build_text_row_processor, text_render_kwargs
+from halo.data.pipeline.text_rows import (
+    build_chat_row_processor,
+    build_text_batch_processor,
+    build_text_row_processor,
+    text_render_kwargs,
+)
 from halo.data.pipeline.vlm_rows import build_vlm_history
 from halo.data.preprocessed.metadata import PreprocessingConfig
 from halo.data.turn_markers import resolve_eos_token_ids, tokenize_response_template
@@ -103,6 +111,38 @@ def resolve_label_eos_token_ids(config: PreprocessingConfig, tokenizer: PreTrain
     return resolve_eos_token_ids(tokenizer, hf_config, generation_config)
 
 
+def _is_integer_list(data_type: pa.DataType) -> bool:
+    return (pa.types.is_list(data_type) or pa.types.is_large_list(data_type)) and (
+        pa.types.is_integer(data_type.value_type) or pa.types.is_boolean(data_type.value_type)
+    )
+
+
+def _has_attended_token(mask: pa.ListArray | pa.LargeListArray) -> np.ndarray:
+    offsets = mask.offsets.to_numpy()
+    start = int(offsets[0])
+    values = mask.values.slice(start, int(offsets[-1]) - start)
+    truth = pc.fill_null(pc.cast(values, pa.bool_()), False).to_numpy(zero_copy_only=False)
+    if truth.all():
+        has_token = offsets[1:] != offsets[:-1]
+    else:
+        prefix = np.empty(len(truth) + 1, dtype=np.int64)
+        prefix[0] = 0
+        np.cumsum(truth, out=prefix[1:])
+        positions = offsets - start
+        has_token = prefix[positions[1:]] != prefix[positions[:-1]]
+    return has_token | mask.is_null().to_numpy(zero_copy_only=False)
+
+
+def _valid_token_rows(batch: pa.Table) -> np.ndarray:
+    """Rejection predicate on Arrow list columns, with null attention treated as absent."""
+    lengths = pc.fill_null(pc.list_value_length(batch["input_ids"]), 0)
+    valid = pc.greater(lengths, 0).to_numpy(zero_copy_only=False)
+    if not len(batch) or "attention_mask" not in batch.column_names:
+        return valid
+    attended = np.concatenate([_has_attended_token(chunk) for chunk in batch["attention_mask"].chunks])
+    return valid & attended
+
+
 def _drop_rejected_rows(
     tokenized: Dataset,
     config: PreprocessingConfig,
@@ -114,12 +154,34 @@ def _drop_rejected_rows(
 ) -> Dataset:
     """Refuses a split that lost every row: a config error, and ``cause`` names the ones that apply to ``stage``."""
     original_len = len(tokenized)
-    tokenized = coordinated_filter(
-        tokenized,
-        is_valid_example,
-        desc=f"filtering {split_name}",
-        num_proc=resolve_map_num_proc(config.num_proc),
+    schema = tokenized.data.schema
+    mask_index = schema.get_field_index("attention_mask")
+    arrow_filter = (
+        config.mode == "text" and schema.get_field_index("input_ids") >= 0
+        and _is_integer_list(schema.field("input_ids").type)
     )
+    if arrow_filter and (mask_index == -1 or _is_integer_list(schema.field(mask_index).type)):
+        original_format = tokenized.format
+        tokenized = coordinated_filter(
+            tokenized.with_format("arrow"),
+            _valid_token_rows,
+            desc=f"filtering {split_name}",
+            num_proc=resolve_map_num_proc(config.num_proc),
+            batched=True,
+        )
+        tokenized = tokenized.with_format(
+            type=original_format["type"],
+            columns=original_format["columns"],
+            output_all_columns=original_format["output_all_columns"],
+            **original_format["format_kwargs"],
+        )
+    else:
+        tokenized = coordinated_filter(
+            tokenized,
+            is_valid_example,
+            desc=f"filtering {split_name}",
+            num_proc=resolve_map_num_proc(config.num_proc),
+        )
     filtered_len = len(tokenized)
 
     if original_len > 0 and filtered_len == 0:
@@ -230,14 +292,21 @@ def tokenize_dataset(
     if config.mode != "text" and eos_token_ids is None:
         eos_token_ids = resolve_label_eos_token_ids(config, tokenizer)
 
+    batched = config.mode == "text" and config.tokenizer_backend == "hf" and getattr(tokenizer, "is_fast", False)
+    processor = (
+        build_text_batch_processor(tokenizer, config.max_length, config.text_field, config.append_eos,
+                                   truncate=not config.pack_sequences)
+        if batched else _row_processor(config, tokenizer, eos_token_ids)
+    )
     logger.info(f"Tokenizing {split_name} split ({len(dataset)} examples)...")
     tokenized = coordinated_map(
         dataset,
-        _row_processor(config, tokenizer, eos_token_ids),
+        processor,
         desc=f"tokenizing {split_name}",
         num_proc=resolve_map_num_proc(config.num_proc),
         # Every source column goes, as at runtime: a source `labels` column would otherwise be baked as targets.
         remove_columns=list(dataset.column_names),
+        **({"batched": True, "batch_size": 32} if batched else {}),
     )
     tokenized = _drop_rejected_rows(
         tokenized,
