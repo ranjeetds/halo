@@ -84,6 +84,8 @@ artifacts:
 - competition/genesis/x-opt/qwen3-4b-data-processing-cpu16.json
 - competition/genesis/x-opt/qwen3-4b-tokenization-cpu16.json
 - competition/genesis/x-opt/WRITEUP.md
+- competition/genesis/x-opt/frozen-relative-tokenization.json
+- competition/genesis/x-opt/mask-and-cache-audit.json
 agents:
 - name: Codex
   model: gpt-6.2-sol

@@ -14,3 +14,7 @@ Use the exact Halo 1.3.0 Blackwell image, pinned `Qwen/Qwen3-4B-Instruct-2507` r
 ## Platforms used
 
 Hugging Face Jobs hosted the native CPU16 screening and paired research workloads. White Circle supplied Halo and the reference kit. Retain the original model and dataset attribution. The exact public writeup and trajectory clearance are separate release gates.
+
+## Frozen-relative confirmation
+
+A separate native CPU16 allocation compared the exact selected candidate with frozen GENESIS on the original Qwen tokenization row. Median throughput rose from 1,406,881.2 to 2,795,258.3 text-tokens/s (+98.68%) and median whole launch moved from 108.9 s to 70.0 s. The unchanged official kit passed every check. Local mask and cache fixtures establish exact masks and IDs, repeat-key stability, and cache invalidation under truncation, EOS and binary changes.
