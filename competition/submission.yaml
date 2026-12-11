@@ -1,109 +1,40 @@
-{
-  "schema": 1,
-  "track": "opt-gemma",
-  "partner_tracks": [
-    "modal"
-  ],
-  "title": "Fused text tokenization and row acceptance",
-  "description": "Keep accepted text rows in a native batched Arrow map and avoid the second rejection pass.",
-  "base_commit": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
-  "run": {
-    "command": "python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-data-processing-cpu16 --root \"$(mktemp -d)\"",
-    "config": "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml",
-    "hardware": "",
-    "gpus": 1,
-    "minutes": 1.374806
-  },
-  "result": {
-    "metric": "rows per second over the whole pinned text sample, on 16 pinned CPUs",
-    "unit": "rows/s",
-    "repeats": 3,
-    "baseline": 2075.7,
-    "value": 2696.1,
-    "conditions": "reference row gemma4-26b-a4b-data-processing-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 3 interleaved repeats per side, base b33183caa566f75af85d7d9d71b53f28ac91bd47, gain 1.2989 (+29.89%): the geometric mean of the speedups of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the head's warm-up launch: whole sample 84.9/75.4, 74.2. Seconds the head's median saves in the clock and from launch to exit: whole sample 11.1/9.5. The head's warm-up launch in the clock over its measured median: whole sample 1.05. CPU seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.57/0.56 by process tree, -/- by cgroup.",
-    "points": [
-      {
-        "label": "whole sample",
-        "baseline": 2075.7,
-        "value": 2696.1
-      }
-    ],
-    "seed": null
-  },
-  "optimization": {
-    "category": "data-processing",
-    "dataset": "HuggingFaceFW/fineweb-edu",
-    "subset": "sample-10BT",
-    "dataset_reason": "",
-    "post": ""
-  },
-  "finetune": {
-    "checkpoint": "",
-    "recipe": "",
-    "command": "",
-    "dataset": "",
-    "dataset_code": "",
-    "generated_with": [],
-    "eval_command": "",
-    "eval_data": "",
-    "post": ""
-  },
-  "partner": {
-    "used": "Modal ran the official CPU16 comparisons, with interleaved repetitions and digests, and the native gang-scheduled two-node tests.",
-    "url": "",
-    "video": ""
-  },
-  "final_review": true,
-  "trajectories": [
-    "https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/bf3e98cba18dc2aef0017c8d94bef7d1fa464991/genesis-opt-gemma-trajectory.tar.gz"
-  ],
-  "builds_on": [],
-  "writeup": "https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-gemma",
-  "artifacts": [
-    "competition/e020-evidence/cross-host.jsonl",
-    "competition/e020-evidence/frozen-confirmation/call.json",
-    "competition/e020-evidence/frozen-confirmation/candidate-commit.txt",
-    "competition/e020-evidence/frozen-confirmation/candidate-patch.sha256",
-    "competition/e020-evidence/frozen-confirmation/command.txt",
-    "competition/e020-evidence/frozen-confirmation/cpu.txt",
-    "competition/e020-evidence/frozen-confirmation/gate.json",
-    "competition/e020-evidence/frozen-confirmation/report.txt",
-    "competition/e020-evidence/frozen-confirmation/resource-use.txt",
-    "competition/e020-evidence/frozen-confirmation/result.json",
-    "competition/e020-evidence/frozen-first/call.json",
-    "competition/e020-evidence/frozen-first/candidate-commit.txt",
-    "competition/e020-evidence/frozen-first/candidate-patch.sha256",
-    "competition/e020-evidence/frozen-first/command.txt",
-    "competition/e020-evidence/frozen-first/cpu.txt",
-    "competition/e020-evidence/frozen-first/gate.json",
-    "competition/e020-evidence/frozen-first/report.txt",
-    "competition/e020-evidence/frozen-first/resource-use.txt",
-    "competition/e020-evidence/frozen-first/result.json",
-    "competition/e020-evidence/production.patch",
-    "competition/e020-evidence/reproduce-comparison.sh",
-    "competition/e020-evidence/stock/call.json",
-    "competition/e020-evidence/stock/candidate-commit.txt",
-    "competition/e020-evidence/stock/candidate-patch.sha256",
-    "competition/e020-evidence/stock/command.txt",
-    "competition/e020-evidence/stock/cpu.txt",
-    "competition/e020-evidence/stock/gate.json",
-    "competition/e020-evidence/stock/report.txt",
-    "competition/e020-evidence/stock/resource-use.txt",
-    "competition/e020-evidence/stock/result.json",
-    "competition/final-cpu-evidence.json",
-    "competition/FINAL-CPU-COVERAGE.md"
-  ],
-  "agents": [
-    {
-      "name": "Codex",
-      "model": "gpt-6.2-sol"
-    }
-  ],
-  "notes": "Modal CPU-only x86_64 allocation, vendor ID AuthenticAMD, 16 vCPUs and 16 map workers. Recorded CPU affinity [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]. Python 3.12.3, datasets 5.0.1, PyArrow 24.0.0, tokenizers 0.23.1, transformers 5.24.1. Physical SKU was unavailable. See competition/e020-evidence/stock/cpu.txt and result.json.",
-  "limitations": "Exact CPU SKU and official hardware field convention are pending.",
-  "extra": {
-    "model": "google/gemma-4-26B-A4B-it",
-    "model_revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
-    "reference_row": "gemma4-26b-a4b-data-processing-cpu16"
-  }
-}
+schema: 1
+track: "opt-gemma"
+partner_tracks: ["modal"]
+title: "Exact native data preparation for Gemma"
+description: "Execute certified raw BPE on Arrow text buffers with an exact active-edge merge tournament, typed output and stock BFD."
+base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
+run: {"command": "sh -c 'set -eu; unset HALO_X_TOKEN_BUFFER HALO_X_TOKEN_BUFFER_LIB HALO_X_BFD_BITSET; artifact=\"$PWD/competition/genesis/native/tournament.so\"; if [ \"$(uname -s)\" = Linux ] && [ \"$(uname -m)\" = x86_64 ] && [ -r \"$artifact\" ]; then export HALO_X_TOKEN_BUFFER=ids HALO_X_TOKEN_BUFFER_LIB=\"$artifact\"; fi; export HF_HUB_DISABLE_IMPLICIT_TOKEN=1; exec python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-data-processing-cpu16 --root \"$(mktemp -d)\"'", "config": "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml", "hardware": "", "gpus": 1, "minutes": 2}
+optimization: {"category": "data-processing", "dataset": "HuggingFaceFW/fineweb-edu", "subset": "sample-10BT", "dataset_reason": "", "post": ""}
+finetune: {"checkpoint": "", "recipe": "", "command": "", "dataset": "", "dataset_code": "", "generated_with": [], "eval_command": "", "eval_data": "", "post": ""}
+partner: {"used": "Modal ran the official CPU16 comparisons, with interleaved repetitions and digests, and the native gang-scheduled two-node tests.", "url": "", "video": ""}
+final_review: false
+trajectories: ["https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/bf3e98cba18dc2aef0017c8d94bef7d1fa464991/genesis-opt-gemma-trajectory.tar.gz"]
+builds_on: []
+writeup: "https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-gemma"
+artifacts: ["competition/e020-evidence/cross-host.jsonl", "competition/e020-evidence/frozen-confirmation/call.json", "competition/e020-evidence/frozen-confirmation/candidate-commit.txt", "competition/e020-evidence/frozen-confirmation/candidate-patch.sha256", "competition/e020-evidence/frozen-confirmation/command.txt", "competition/e020-evidence/frozen-confirmation/cpu.txt", "competition/e020-evidence/frozen-confirmation/gate.json", "competition/e020-evidence/frozen-confirmation/report.txt", "competition/e020-evidence/frozen-confirmation/resource-use.txt", "competition/e020-evidence/frozen-confirmation/result.json", "competition/e020-evidence/frozen-first/call.json", "competition/e020-evidence/frozen-first/candidate-commit.txt", "competition/e020-evidence/frozen-first/candidate-patch.sha256", "competition/e020-evidence/frozen-first/command.txt", "competition/e020-evidence/frozen-first/cpu.txt", "competition/e020-evidence/frozen-first/gate.json", "competition/e020-evidence/frozen-first/report.txt", "competition/e020-evidence/frozen-first/resource-use.txt", "competition/e020-evidence/frozen-first/result.json", "competition/e020-evidence/production.patch", "competition/e020-evidence/reproduce-comparison.sh", "competition/e020-evidence/stock/call.json", "competition/e020-evidence/stock/candidate-commit.txt", "competition/e020-evidence/stock/candidate-patch.sha256", "competition/e020-evidence/stock/command.txt", "competition/e020-evidence/stock/cpu.txt", "competition/e020-evidence/stock/gate.json", "competition/e020-evidence/stock/report.txt", "competition/e020-evidence/stock/resource-use.txt", "competition/e020-evidence/stock/result.json", "competition/final-cpu-evidence.json", "competition/FINAL-CPU-COVERAGE.md", "competition/genesis/gemma-native-evidence/selected-result.yaml", "competition/genesis/gemma-native-evidence/WRITEUP.md", "competition/genesis/gemma-native-evidence/memory-and-parity.json", "competition/genesis/gemma-native-evidence/research-trajectory-supplement.jsonl", "competition/genesis/gemma-native-evidence/clean-rebuild.log"]
+agents: [{"name": "Codex", "model": "gpt-6.2-sol"}]
+notes: "Two independent Modal Linux x86-64 CPU16 environments. The US East receipt supplies the official result. US West confirms it independently. See competition/genesis/gemma-native-evidence/WRITEUP.md."
+limitations: "Certified wrappers and compatible x86-64 Linux only. Physical CPU SKU unavailable. CPU preparation row. Prebuilt distribution and participant approval pending."
+extra: {"model": "google/gemma-4-26B-A4B-it", "model_revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52", "reference_row": "gemma4-26b-a4b-data-processing-cpu16"}
+
+result:
+  metric: rows per second over the whole pinned text sample, on 16 pinned CPUs
+  unit: rows/s
+  repeats: 3
+  baseline: 3197.3
+  value: 5515.7
+  conditions: 'reference row gemma4-26b-a4b-data-processing-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map
+    workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 3 interleaved
+    repeats per side, base b33183caa566f75af85d7d9d71b53f28ac91bd47, gain 1.7251 (+72.51%): the geometric mean of the speedups
+    of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every
+    repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the
+    head''s warm-up launch: whole sample 49.6/36.8, 39.3. Seconds the head''s median saves in the clock and from launch to
+    exit: whole sample 13.2/12.8. The head''s warm-up launch in the clock over its measured median: whole sample 1.04. CPU
+    seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.59/0.45 by process tree, -/- by cgroup.'
+  points:
+  - label: whole sample
+    baseline: 3197.3
+    value: 5515.7
+
+  seed: null
