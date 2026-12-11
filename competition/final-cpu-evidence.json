@@ -1,0 +1,128 @@
+{
+  "rows": [
+    {
+      "track": "opt-nemotron",
+      "row": "nemotron-3.5-lightning-tokenization-cpu16",
+      "status": "Qualified primary",
+      "qualified": true,
+      "registered": {
+        "base": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+        "selected": "0cb0872f49701455f8cfa2604215087dea66bd78",
+        "model": {
+          "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+          "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9"
+        },
+        "kit_tree": "09c8f4c1b06a672e3583e3a4d0c115b70b0c533e",
+        "halo_tree": "7d5ba59b6f4dee5bc2526cf8aa6e3fa9f293e6c0",
+        "patch_sha256": "483e678a772fd84be742d5385be43bbffa5a018df270e3c3c3a14c4f7b6cbae2",
+        "row": "nemotron-3.5-lightning-tokenization-cpu16"
+      },
+      "measurements": [
+        "+19.47%"
+      ]
+    },
+    {
+      "track": "opt-nemotron",
+      "row": "nemotron-3.5-lightning-data-processing-cpu16",
+      "status": "Measured without qualifying replication",
+      "qualified": false,
+      "registered": {
+        "row": "nemotron-3.5-lightning-data-processing-cpu16",
+        "track": "opt-nemotron",
+        "selected": "0cb0872f49701455f8cfa2604215087dea66bd78",
+        "base": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+        "model": {
+          "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+          "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9"
+        },
+        "dataset": {
+          "id": "HuggingFaceFW/fineweb-edu",
+          "config": "sample-10BT",
+          "split": "train",
+          "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+          "file": "sample/10BT/000_00000.parquet",
+          "rows": 100000,
+          "text_sha256": "387c4828c71b4461d730216b73216f3bd748445a3dada02bd49e5a1d554933c5"
+        },
+        "kit_tree": "09c8f4c1b06a672e3583e3a4d0c115b70b0c533e",
+        "halo_tree": "7d5ba59b6f4dee5bc2526cf8aa6e3fa9f293e6c0",
+        "patch_sha256": "483e678a772fd84be742d5385be43bbffa5a018df270e3c3c3a14c4f7b6cbae2",
+        "gain_multiplier_minimum": 1.05,
+        "require_outside_noise": true,
+        "require_official_checks": true,
+        "require_no_median_whole_launch_regression": true,
+        "cap_usd": "0.35",
+        "compute_bound_usd": "0.25320",
+        "evidence_egress_allowance_usd": "0.00125",
+        "worker_side_soft_deadline_seconds": 845,
+        "provider_timeout_seconds": 870
+      },
+      "allocations": [
+        {
+          "phase": "initial",
+          "status": "measured",
+          "advance": true,
+          "gain": 1.2372047628342768,
+          "noise_threshold": 0.16515106970045024,
+          "base_rate": 3155.470007257581,
+          "head_rate": 3903.9625219597892,
+          "unit": "rows",
+          "base_whole_launch_s": 58.9,
+          "head_whole_launch_s": 50.7,
+          "packed_or_tokenized_content_sha256": [
+            "5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486",
+            "5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486",
+            "5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486",
+            "5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486",
+            "5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486",
+            "5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486"
+          ],
+          "archive_sha256": "65d044e8e037364eb136c38e94f0267e2e0a5e225166dbc0c77b40585ee1d105",
+          "head_first": false,
+          "correctness_gates": {
+            "inputs": true,
+            "batch_digests": true,
+            "cold_launches": true,
+            "whole_launch": true
+          }
+        },
+        {
+          "phase": "confirmation",
+          "status": "measured",
+          "advance": false,
+          "gain": 1.0,
+          "noise_threshold": 0.15889312755230933,
+          "base_rate": 3172.7901516593693,
+          "head_rate": 3427.004797806717,
+          "unit": "rows",
+          "base_whole_launch_s": 55.7,
+          "head_whole_launch_s": 54.6,
+          "packed_or_tokenized_content_sha256": [
+            "5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486",
+            "5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486",
+            "5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486",
+            "5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486",
+            "5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486",
+            "5e066c2e6325bb9d74d66313037e484b999a13a1860f718d45a9566c72d66486"
+          ],
+          "archive_sha256": "67533e24491a9bbba39719ec6bb2173294410473101208573fd51025574bda8d",
+          "head_first": true,
+          "correctness_gates": {
+            "inputs": true,
+            "batch_digests": true,
+            "cold_launches": true,
+            "whole_launch": true
+          }
+        }
+      ],
+      "measurements": [
+        "initial · +23.72% · noise 16.52% · whole launch 58.9 → 50.7 s",
+        "confirmation · +0.00% · noise 15.89% · whole launch 55.7 → 54.6 s"
+      ]
+    }
+  ],
+  "production_tree": "7d5ba59b6f4dee5bc2526cf8aa6e3fa9f293e6c0",
+  "benchmark_kit_tree": "09c8f4c1b06a672e3583e3a4d0c115b70b0c533e",
+  "frozen_production": "0cb0872f49701455f8cfa2604215087dea66bd78",
+  "official_base": "b33183caa566f75af85d7d9d71b53f28ac91bd47"
+}
