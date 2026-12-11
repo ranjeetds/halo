@@ -73,7 +73,7 @@
     "generated_with": [],
     "eval_command": "bash research/e021/gemma_release/final-eval.sh",
     "eval_data": "https://github.com/ranjeetds/halo/blob/ft-gemma/research/e021/gemma_release/EVALUATION-LOCATOR.md",
-    "post": "https://x.com/ranjeetrdhumal/status/2131308219024957447"
+    "post": "https://x.com/ranjeetrdhumal/status/2131333247414194288"
   },
   "partner": {
     "used": "Modal hosted native Halo training, artifact persistence and the final six-process B200 evaluation. Firecrawl sourced canonical DictReader documentation informing 160 of 320 verified training rows. Lovable implements the six-workflow GENESIS Performance Laboratory, including the selected Gemma evidence review and reproducibility demonstrations.",
