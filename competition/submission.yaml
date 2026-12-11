@@ -1,99 +1,96 @@
-{
-  "schema": 1,
-  "track": "opt-hf",
-  "partner_tracks": [
-    "modal"
-  ],
-  "title": "Batched tokenizer preparation with correct cache identity",
-  "description": "Batch fast-tokenizer text rows while preserving ordered token IDs and special-token behavior.",
-  "base_commit": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
-  "run": {
-    "command": "python scripts/benchmarks/reference/compare.py measure qwen3-4b-tokenization-cpu16 --root \"$(mktemp -d)\"",
-    "config": "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml",
-    "gpus": 1,
-    "hardware": "",
-    "minutes": 1.430561
-  },
-  "result": {
-    "metric": "text-tokens per second over the whole pinned text sample, on 16 pinned CPUs",
-    "unit": "text-tokens/s",
-    "repeats": 3,
-    "baseline": 3161640.1,
-    "value": 3598997.0,
-    "conditions": "reference row qwen3-4b-tokenization-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 3 interleaved repeats per side, base b33183caa566f75af85d7d9d71b53f28ac91bd47, gain 1.1383 (+13.83%): the geometric mean of the speedups of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the head's warm-up launch: whole sample 58.5/54.3, 57.8. Seconds the head's median saves in the clock and from launch to exit: whole sample 4.0/4.2. The head's warm-up launch in the clock over its measured median: whole sample 1.02. CPU seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.72/0.66 by process tree, -/- by cgroup.",
-    "points": [
-      {
-        "label": "whole sample",
-        "baseline": 3161640.1,
-        "value": 3598997.0
-      }
-    ],
-    "seed": null
-  },
-  "optimization": {
-    "category": "tokenization",
-    "dataset": "HuggingFaceFW/fineweb-edu",
-    "subset": "sample-10BT",
-    "dataset_reason": "",
-    "post": ""
-  },
-  "finetune": {
-    "checkpoint": "",
-    "recipe": "",
-    "command": "",
-    "dataset": "",
-    "dataset_code": "",
-    "generated_with": [],
-    "eval_command": "",
-    "eval_data": "",
-    "post": ""
-  },
-  "partner": {
-    "used": "Modal ran the CPU16 reference confirmation on isolated 16-core workers, with interleaved base and candidate processes and recorded digests and launch checks.",
-    "url": "",
-    "video": ""
-  },
-  "final_review": true,
-  "trajectories": [
-    "https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/bf3e98cba18dc2aef0017c8d94bef7d1fa464991/genesis-opt-hf-trajectory.tar.gz"
-  ],
-  "builds_on": [],
-  "writeup": "https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-hf",
-  "artifacts": [
-    "competition/e014-independent/cold-reproduce.json",
-    "competition/e014-independent/run.log",
-    "competition/e014-independent/result.json",
-    "competition/e014-independent/resource-use.txt",
-    "competition/e014-independent/report.txt",
-    "competition/e014-independent/cpu.txt",
-    "competition/e014-independent/command.txt",
-    "competition/e014-independent/candidate-patch.sha256",
-    "competition/e014-independent/candidate-commit.txt",
-    "competition/e013-rebenchmark/run.log",
-    "competition/e013-rebenchmark/result.json",
-    "competition/e013-rebenchmark/resource-use.txt",
-    "competition/e013-rebenchmark/report.txt",
-    "competition/e013-rebenchmark/cpu.txt",
-    "competition/e013-rebenchmark/command.txt",
-    "competition/e013-rebenchmark/candidate-patch.sha256",
-    "competition/e013-rebenchmark/candidate-commit.txt",
-    "competition/e010-evidence/qwen/result.json",
-    "competition/e010-evidence/qwen-confirm/result.json",
-    "competition/e010-evidence/cold-reproduce/qwen3-4b-tokenization-cpu16-base.json",
-    "competition/e010-evidence/cold-reproduce/qwen3-4b-tokenization-cpu16-candidate.json",
-    "competition/final-cpu-evidence.json",
-    "competition/FINAL-CPU-COVERAGE.md"
-  ],
-  "agents": [
-    {
-      "name": "Codex",
-      "model": "gpt-6.2-sol"
-    }
-  ],
-  "notes": "CPU-only allocation. See every official result and confirmation under competition/e010-evidence. Modal CPU-only x86_64 allocation, vendor ID AuthenticAMD, 16 vCPUs and 16 map workers. Recorded CPU affinity [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]. Python 3.12.3, datasets 5.0.1, PyArrow 24.0.0, tokenizers 0.23.1, transformers 5.24.1. Physical SKU was unavailable. See competition/e014-independent/cpu.txt and result.json.",
-  "limitations": "Exact CPU SKU was not established. No GPU optimization is claimed.",
-  "extra": {
-    "model": "Qwen/Qwen3-4B-Instruct-2507",
-    "reference_row": "qwen3-4b-tokenization-cpu16"
-  }
-}
+schema: 1
+track: opt-hf
+partner_tracks:
+- modal
+title: Batched tokenizer preparation with correct cache identity
+description: Batch fast-tokenizer text rows while preserving ordered token IDs and special-token behavior.
+base_commit: b33183caa566f75af85d7d9d71b53f28ac91bd47
+run:
+  command: sh -c 'unset HALO_X_TOKEN_BUFFER HALO_X_TOKEN_BUFFER_LIB HALO_X_BFD_BITSET; export HALO_X_TOKEN_BUFFER=ids HALO_X_TOKEN_BUFFER_LIB="$PWD/competition/genesis/x-opt/native.so";
+    exec python scripts/benchmarks/reference/compare.py measure qwen3-4b-tokenization-cpu16 --timeout 225 --root "$(mktemp
+    -d)"'
+  config: scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml
+  gpus: 1
+  hardware: ''
+  minutes: 1.346667
+result:
+  metric: text-tokens per second over the whole pinned text sample, on 16 pinned CPUs
+  unit: text-tokens/s
+  repeats: 3
+  baseline: 1084830.6
+  value: 2057883.7
+  conditions: 'reference row qwen3-4b-tokenization-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map workers
+    on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 3 interleaved repeats
+    per side, base b33183caa566f75af85d7d9d71b53f28ac91bd47, gain 1.8970 (+89.70%): the geometric mean of the speedups of
+    the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every repeat:
+    inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the head''s
+    warm-up launch: whole sample 127.3/80.8, 79.8. Seconds the head''s median saves in the clock and from launch to exit:
+    whole sample 45.3/46.5. The head''s warm-up launch in the clock over its measured median: whole sample 0.99. CPU seconds
+    in the clock per pinned CPU and second, the median base/head: whole sample 0.48/0.42 by process tree, 0.51/0.44 by cgroup.'
+  points:
+  - label: whole sample
+    baseline: 1084830.6
+    value: 2057883.7
+optimization:
+  category: tokenization
+  dataset: HuggingFaceFW/fineweb-edu
+  subset: sample-10BT
+  dataset_reason: ''
+  post: ''
+finetune:
+  checkpoint: ''
+  recipe: ''
+  command: ''
+  dataset: ''
+  dataset_code: ''
+  generated_with: []
+  eval_command: ''
+  eval_data: ''
+  post: ''
+partner:
+  used: Modal ran the CPU16 reference confirmation on isolated 16-core workers, with interleaved base and candidate processes
+    and recorded digests and launch checks.
+  url: ''
+  video: ''
+final_review: false
+trajectories:
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/bf3e98cba18dc2aef0017c8d94bef7d1fa464991/genesis-opt-hf-trajectory.tar.gz
+builds_on: []
+writeup: https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-hf
+artifacts:
+- competition/e014-independent/cold-reproduce.json
+- competition/e014-independent/run.log
+- competition/e014-independent/result.json
+- competition/e014-independent/resource-use.txt
+- competition/e014-independent/report.txt
+- competition/e014-independent/cpu.txt
+- competition/e014-independent/command.txt
+- competition/e014-independent/candidate-patch.sha256
+- competition/e014-independent/candidate-commit.txt
+- competition/e013-rebenchmark/run.log
+- competition/e013-rebenchmark/result.json
+- competition/e013-rebenchmark/resource-use.txt
+- competition/e013-rebenchmark/report.txt
+- competition/e013-rebenchmark/cpu.txt
+- competition/e013-rebenchmark/command.txt
+- competition/e013-rebenchmark/candidate-patch.sha256
+- competition/e013-rebenchmark/candidate-commit.txt
+- competition/e010-evidence/qwen/result.json
+- competition/e010-evidence/qwen-confirm/result.json
+- competition/e010-evidence/cold-reproduce/qwen3-4b-tokenization-cpu16-base.json
+- competition/e010-evidence/cold-reproduce/qwen3-4b-tokenization-cpu16-candidate.json
+- competition/final-cpu-evidence.json
+- competition/FINAL-CPU-COVERAGE.md
+- competition/genesis/x-opt/qwen3-4b-data-processing-cpu16.json
+- competition/genesis/x-opt/qwen3-4b-tokenization-cpu16.json
+- competition/genesis/x-opt/WRITEUP.md
+agents:
+- name: Codex
+  model: gpt-6.2-sol
+notes: Selected measurements use exact Halo 1.3.0 CPU16 source and a fresh paired launch. Existing historical results remain
+  in the repository.
+limitations: The CPU phase measurements do not estimate end-to-end training speed. The successor needs its own approved public
+  writeup revision.
+extra:
+  model: Qwen/Qwen3-4B-Instruct-2507
+  reference_row: qwen3-4b-tokenization-cpu16
