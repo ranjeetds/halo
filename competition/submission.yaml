@@ -53,8 +53,10 @@
     "url": "",
     "video": ""
   },
-  "final_review": false,
-  "trajectories": ["https://huggingface.co/datasets/Ranjeet/genesis-halo-trajectories/resolve/c9ad1aff0d3ebe311dfe185236249c3b87daba40/genesis-shared-parent-original-sessions.tar.gz", "https://huggingface.co/datasets/Ranjeet/genesis-halo-trajectories/resolve/c9ad1aff0d3ebe311dfe185236249c3b87daba40/genesis-optimization-support-original-sessions.tar.gz", "https://huggingface.co/datasets/Ranjeet/genesis-halo-trajectories/resolve/f08148d57417ae688fe23efe82ada58f50b01d00/genesis-incremental-optimization-originals.tar.gz"],
+  "final_review": true,
+  "trajectories": [
+    "https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/bf3e98cba18dc2aef0017c8d94bef7d1fa464991/genesis-opt-nemotron-trajectory.tar.gz"
+  ],
   "builds_on": [],
   "writeup": "https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-nemotron",
   "artifacts": [
