@@ -5,11 +5,8 @@ import logging
 from collections.abc import Callable
 from typing import Any
 
-import numpy as np
-import pyarrow as pa
-import pyarrow.compute as pc
 import torch
-from datasets import Dataset, Features
+from datasets import Dataset, Features, List, Value
 from jinja2 import TemplateError
 from PIL import UnidentifiedImageError
 from PIL.Image import DecompressionBombError
@@ -25,6 +22,7 @@ from halo.data.completion_spans import (
 )
 from halo.data.conversation import TEMPLATE_COLUMN_KNOBS, reject_unsupported_media_parts, resolve_json_value
 from halo.data.pipeline.coordinated_map import coordinated_filter, coordinated_map, resolve_map_num_proc
+from halo.data.pipeline.native_token_buffer import accepted_native_text_batch, native_text_plan
 from halo.data.pipeline.rejected_rows import is_valid_example, report_rejected_rows
 from halo.data.pipeline.text_rows import build_chat_row_processor, build_text_row_processor, text_render_kwargs
 from halo.data.pipeline.vlm_rows import build_vlm_history
@@ -38,7 +36,6 @@ from halo.data.vlm_render import (
     run_vlm_processor,
 )
 from halo.kernels.logprobs import LABEL_IGNORE_INDEX
-from halo.model_loading.model_preparation import find_generation_config
 from halo.model_loading.tokenizer_backend import install_processor_backend, resolve_tokenizer_backend
 from halo.model_loading.tokenizer_setup import (
     record_special_token_id,
@@ -97,6 +94,9 @@ def resolve_label_eos_token_ids(config: PreprocessingConfig, tokenizer: PreTrain
     :func:`~halo.data.turn_markers.resolve_eos_token_ids` reads off the checkpoint's model and generation configs, as
     a run reads them off its model once it has recorded an ``eos_token`` override on both. An unreadable model config
     raises: GLM-4's turn terminators are listed only there."""
+    # Raw-text preparation does not load the model or its generation configuration.
+    from halo.model_loading.model_preparation import find_generation_config
+
     hf_config = AutoConfig.from_pretrained(config.model_name_or_path, trust_remote_code=config.trust_remote_code)
     generation_config = find_generation_config(config.model_name_or_path)
     if config.eos_token:
@@ -104,38 +104,6 @@ def resolve_label_eos_token_ids(config: PreprocessingConfig, tokenizer: PreTrain
             if level is not None:
                 record_special_token_id(level, "eos_token_id", tokenizer.eos_token_id)
     return resolve_eos_token_ids(tokenizer, hf_config, generation_config)
-
-
-def _is_integer_list(data_type: pa.DataType) -> bool:
-    return (pa.types.is_list(data_type) or pa.types.is_large_list(data_type)) and (
-        pa.types.is_integer(data_type.value_type) or pa.types.is_boolean(data_type.value_type)
-    )
-
-
-def _has_attended_token(mask: pa.ListArray | pa.LargeListArray) -> np.ndarray:
-    offsets = mask.offsets.to_numpy()
-    start = int(offsets[0])
-    values = mask.values.slice(start, int(offsets[-1]) - start)
-    truth = pc.fill_null(pc.cast(values, pa.bool_()), False).to_numpy(zero_copy_only=False)
-    if truth.all():
-        has_token = offsets[1:] != offsets[:-1]
-    else:
-        prefix = np.empty(len(truth) + 1, dtype=np.int64)
-        prefix[0] = 0
-        np.cumsum(truth, out=prefix[1:])
-        positions = offsets - start
-        has_token = prefix[positions[1:]] != prefix[positions[:-1]]
-    return has_token | mask.is_null().to_numpy(zero_copy_only=False)
-
-
-def _valid_token_rows(batch: pa.Table) -> np.ndarray:
-    """Rejection predicate on Arrow list columns, with null attention treated as absent."""
-    lengths = pc.fill_null(pc.list_value_length(batch["input_ids"]), 0)
-    valid = pc.greater(lengths, 0).to_numpy(zero_copy_only=False)
-    if not len(batch) or "attention_mask" not in batch.column_names:
-        return valid
-    attended = np.concatenate([_has_attended_token(chunk) for chunk in batch["attention_mask"].chunks])
-    return valid & attended
 
 
 def _drop_rejected_rows(
@@ -149,34 +117,12 @@ def _drop_rejected_rows(
 ) -> Dataset:
     """Refuses a split that lost every row: a config error, and ``cause`` names the ones that apply to ``stage``."""
     original_len = len(tokenized)
-    schema = tokenized.data.schema
-    mask_index = schema.get_field_index("attention_mask")
-    arrow_filter = (
-        config.mode == "text" and schema.get_field_index("input_ids") >= 0
-        and _is_integer_list(schema.field("input_ids").type)
+    tokenized = coordinated_filter(
+        tokenized,
+        is_valid_example,
+        desc=f"filtering {split_name}",
+        num_proc=resolve_map_num_proc(config.num_proc),
     )
-    if arrow_filter and (mask_index == -1 or _is_integer_list(schema.field(mask_index).type)):
-        original_format = tokenized.format
-        tokenized = coordinated_filter(
-            tokenized.with_format("arrow"),
-            _valid_token_rows,
-            desc=f"filtering {split_name}",
-            num_proc=resolve_map_num_proc(config.num_proc),
-            batched=True,
-        )
-        tokenized = tokenized.with_format(
-            type=original_format["type"],
-            columns=original_format["columns"],
-            output_all_columns=original_format["output_all_columns"],
-            **original_format["format_kwargs"],
-        )
-    else:
-        tokenized = coordinated_filter(
-            tokenized,
-            is_valid_example,
-            desc=f"filtering {split_name}",
-            num_proc=resolve_map_num_proc(config.num_proc),
-        )
     filtered_len = len(tokenized)
 
     if original_len > 0 and filtered_len == 0:
@@ -271,6 +217,17 @@ def _bake_labels(
     )
 
 
+def _accepted_text_batch(batch, *, text_field, process):
+    """Apply the stock text processor and keep the accepted rows in input order."""
+    result = {"input_ids": [], "attention_mask": []}
+    for text in batch[text_field]:
+        row = process({text_field: text})
+        if is_valid_example(row):
+            result["input_ids"].append(row["input_ids"])
+            result["attention_mask"].append(row["attention_mask"])
+    return result
+
+
 def tokenize_dataset(
     dataset: Dataset,
     tokenizer: PreTrainedTokenizer,
@@ -288,25 +245,53 @@ def tokenize_dataset(
         eos_token_ids = resolve_label_eos_token_ids(config, tokenizer)
 
     logger.info(f"Tokenizing {split_name} split ({len(dataset)} examples)...")
-    tokenized = coordinated_map(
-        dataset,
-        _row_processor(config, tokenizer, eos_token_ids),
-        desc=f"tokenizing {split_name}",
-        num_proc=resolve_map_num_proc(config.num_proc),
-        # Every source column goes, as at runtime: a source `labels` column would otherwise be baked as targets.
-        remove_columns=list(dataset.column_names),
+    context = f"tokenization of '{split_name}' (rows over max_length={config.max_length})"
+    cause = (
+        "a wrong field name (check conversation_field / text_field) or an "
+        "assistant_message_template that does not match the rendered assistant turn"
     )
-    tokenized = _drop_rejected_rows(
-        tokenized,
-        config,
-        split_name,
-        stage="tokenization",
-        cause=(
-            "a wrong field name (check conversation_field / text_field) or an "
-            "assistant_message_template that does not match the rendered assistant turn"
-        ),
-        context=f"tokenization of '{split_name}' (rows over max_length={config.max_length})",
-    )
+    process = _row_processor(config, tokenizer, eos_token_ids)
+    workers = resolve_map_num_proc(config.num_proc)
+    if config.mode == "text" and config.text_field in dataset.column_names and len(dataset):
+        output_features = Features({"input_ids": List(Value("int32")), "attention_mask": List(Value("int8"))})
+        native = native_text_plan(tokenizer, config, dataset)
+        if native is None:
+            source = dataset
+            batch = functools.partial(_accepted_text_batch, text_field=config.text_field, process=process)
+            native_cache = {}
+        else:
+            source = dataset.with_format("arrow")
+            batch = functools.partial(
+                accepted_native_text_batch, text_field=config.text_field, process=process, plan=native
+            )
+            native_cache = native.cache_metadata()
+        tokenized = coordinated_map(
+            source,
+            batch,
+            desc=f"tokenizing and filtering {split_name}", num_proc=workers, batched=True,
+            features=output_features, remove_columns=list(dataset.column_names),
+            cache_key_extras={"fused_text": 1, "packed_input": config.pack_sequences,
+                              "append_eos": config.append_eos, "max_length": config.max_length,
+                              **native_cache},
+        )
+        if native is not None:
+            tokenized = tokenized.with_format(None)
+        if not len(tokenized):
+            raise ValueError(
+                f"Every example in the '{split_name}' split was dropped during tokenization "
+                f"({len(dataset)} → 0). The usual cause is {cause}, not max_length={config.max_length}. "
+                f"Inspect one raw example against the config."
+            )
+        report_rejected_rows(len(dataset), len(tokenized), context)
+    else:
+        tokenized = coordinated_map(
+            dataset, process, desc=f"tokenizing {split_name}", num_proc=workers,
+            # Every source column goes. A source labels column must not become a training target.
+            remove_columns=list(dataset.column_names),
+        )
+        tokenized = _drop_rejected_rows(
+            tokenized, config, split_name, stage="tokenization", cause=cause, context=context,
+        )
     tokenized = _bake_labels(tokenized, tokenizer, config, split_name, eos_token_ids)
     _reject_fully_masked_labels(tokenized, split_name)
     return tokenized
