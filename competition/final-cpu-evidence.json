@@ -1,0 +1,118 @@
+{
+  "rows": [
+    {
+      "track": "opt-hf",
+      "row": "qwen3-4b-tokenization-cpu16",
+      "status": "Qualified primary",
+      "qualified": true,
+      "registered": {
+        "base": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+        "selected": "cc1d279c189aa3c303fbc07420a7448a96a9adcf",
+        "model": {
+          "id": "Qwen/Qwen3-4B-Instruct-2507",
+          "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+        },
+        "kit_tree": "09c8f4c1b06a672e3583e3a4d0c115b70b0c533e",
+        "halo_tree": "ee58eadd08331de3af6d311afecd2c601a16a216",
+        "patch_sha256": "de9d99e3b712a917e78740d9bc573803aa84b57e80359b5d253fd6e81c2d2fe2",
+        "row": "qwen3-4b-tokenization-cpu16"
+      },
+      "measurements": [
+        "+13.83%"
+      ]
+    },
+    {
+      "track": "opt-hf",
+      "row": "qwen3-4b-data-processing-cpu16",
+      "status": "Measured without qualifying replication",
+      "qualified": false,
+      "registered": {
+        "row": "qwen3-4b-data-processing-cpu16",
+        "track": "opt-hf",
+        "selected": "cc1d279c189aa3c303fbc07420a7448a96a9adcf",
+        "base": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+        "model": {
+          "id": "Qwen/Qwen3-4B-Instruct-2507",
+          "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+        },
+        "dataset": {
+          "id": "HuggingFaceFW/fineweb-edu",
+          "config": "sample-10BT",
+          "split": "train",
+          "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+          "file": "sample/10BT/000_00000.parquet",
+          "rows": 100000,
+          "text_sha256": "387c4828c71b4461d730216b73216f3bd748445a3dada02bd49e5a1d554933c5"
+        },
+        "kit_tree": "09c8f4c1b06a672e3583e3a4d0c115b70b0c533e",
+        "halo_tree": "ee58eadd08331de3af6d311afecd2c601a16a216",
+        "patch_sha256": "de9d99e3b712a917e78740d9bc573803aa84b57e80359b5d253fd6e81c2d2fe2",
+        "gain_multiplier_minimum": 1.05,
+        "require_outside_noise": true,
+        "require_official_checks": true,
+        "require_no_median_whole_launch_regression": true,
+        "cap_usd": "0.35",
+        "compute_bound_usd": "0.25320",
+        "evidence_egress_allowance_usd": "0.00125",
+        "worker_side_soft_deadline_seconds": 845,
+        "provider_timeout_seconds": 870
+      },
+      "allocations": [
+        {
+          "phase": "earlier base-first allocation",
+          "status": "runtime timeout, no verdict",
+          "advance": false,
+          "correctness_gates": {}
+        },
+        {
+          "phase": "earlier candidate-first allocation",
+          "status": "measured",
+          "advance": true,
+          "gain": 1.076477302660462,
+          "noise_threshold": 0.05965427790836485,
+          "base_whole_launch_s": 65.7,
+          "head_whole_launch_s": 60.7,
+          "archive_sha256": "4b40cfe9ba6984e3faede824d4c4dc614fa8fb72fe6f307d9d01b715b5b45f42",
+          "correctness_gates": {}
+        },
+        {
+          "phase": "confirmation",
+          "status": "measured",
+          "advance": false,
+          "gain": 1.0,
+          "noise_threshold": 0.3805460652374538,
+          "base_rate": 2695.5631031322446,
+          "head_rate": 2863.68843069874,
+          "unit": "rows",
+          "base_whole_launch_s": 62.5,
+          "head_whole_launch_s": 64.7,
+          "packed_or_tokenized_content_sha256": [
+            "f96a80787a9fa0b95ae2d88fb1ee81558235df3e703c5043fb928f9cd61f4211",
+            "f96a80787a9fa0b95ae2d88fb1ee81558235df3e703c5043fb928f9cd61f4211",
+            "f96a80787a9fa0b95ae2d88fb1ee81558235df3e703c5043fb928f9cd61f4211",
+            "f96a80787a9fa0b95ae2d88fb1ee81558235df3e703c5043fb928f9cd61f4211",
+            "f96a80787a9fa0b95ae2d88fb1ee81558235df3e703c5043fb928f9cd61f4211",
+            "f96a80787a9fa0b95ae2d88fb1ee81558235df3e703c5043fb928f9cd61f4211"
+          ],
+          "archive_sha256": "0fb6fc0de7d179b41b270ffc9f910a189354bb679aa39a3cfbbed1397a3f3b08",
+          "head_first": false,
+          "correctness_gates": {
+            "inputs": true,
+            "batch_digests": true,
+            "cold_launches": true,
+            "whole_launch": true
+          }
+        }
+      ],
+      "measurements": [
+        "earlier base-first allocation · runtime timeout, no verdict",
+        "earlier candidate-first allocation · +7.65% · noise 5.97% · whole launch 65.7 → 60.7 s",
+        "confirmation · +0.00% · noise 38.05% · whole launch 62.5 → 64.7 s"
+      ]
+    }
+  ],
+  "production_tree": "ee58eadd08331de3af6d311afecd2c601a16a216",
+  "benchmark_kit_tree": "09c8f4c1b06a672e3583e3a4d0c115b70b0c533e",
+  "frozen_production": "cc1d279c189aa3c303fbc07420a7448a96a9adcf",
+  "official_base": "b33183caa566f75af85d7d9d71b53f28ac91bd47"
+}

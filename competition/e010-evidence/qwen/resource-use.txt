@@ -1,0 +1,5 @@
+{
+  "max_single_process_rss_kib": 6170492,
+  "child_user_seconds": 3249.21,
+  "child_system_seconds": 248.98
+}
