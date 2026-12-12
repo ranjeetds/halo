@@ -428,6 +428,33 @@ impl Tokenizer {
             return Err("IDs-only path requires externally controlled limits".into());
         }
         let normalized = self.added_vocabulary.extract_and_normalize(self.normalizer.as_ref(), text);
+        if let Some(PreTokenizerWrapper::Sequence(seq)) = self.pre_tokenizer.as_ref() {
+            if let [PreTokenizerWrapper::Split(split), PreTokenizerWrapper::ByteLevel(bytes)] = seq.as_ref() {
+                if matches!(split.behavior, SplitDelimiterBehavior::Isolated) && !split.invert &&
+                    !bytes.add_prefix_space && !bytes.use_regex {
+                    static MAP: std::sync::LazyLock<[char;256]> = std::sync::LazyLock::new(|| {
+                        let table = crate::pre_tokenizers::byte_level::bytes_char();
+                        std::array::from_fn(|i|table[&(i as u8)])
+                    });
+                    let mut scratch = String::with_capacity(128);
+                    return normalized.extend_ids(ids, |part, dest| {
+                        let mut emit = |span: &str| -> Result<()> {
+                            if span.is_empty() {return Ok(());}
+                            scratch.clear();
+                            scratch.extend(span.bytes().map(|b|MAP[b as usize]));
+                            bpe.extend_token_ids(&scratch, dest)
+                        };
+                        let mut cursor=0;
+                        for (lo,hi) in split.regex.find_iter(part) {
+                            if cursor < lo {emit(&part[cursor..lo])?;}
+                            emit(&part[lo..hi])?;
+                            cursor=hi;
+                        }
+                        emit(&part[cursor..])
+                    });
+                }
+            }
+        }
         let pretokenized = self.do_pre_tokenize(normalized)?;
         pretokenized.extend_ids(ids, |part, destination| bpe.extend_token_ids(part, destination))
     }

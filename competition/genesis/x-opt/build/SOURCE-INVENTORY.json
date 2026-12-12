@@ -1,6 +1,6 @@
 {
-  "BUILD.sh": "c6af65952846912c528f9e2d9d76da3b3a392f35a4590cb628f2df4571c14d98",
-  "README.md": "7cecd420bf5bb2fe0c2c11e2d31db41f1458b47980103eefa0c436130c37da0f",
+  "BUILD.sh": "f77841199d10a6ea8ef0dc79b2dbeb6283197cf223343c89c75f68fd91ca2f09",
+  "README.md": "3730cd96fe1bf7bb9b698ec9cf5c9fa8953a7f0a598ee0c9bb6b6eaa2827f578",
   "crates-cache.tar": "da3d84b426486405a6e4c54b29ce1a493606aec97bd6597eead848c60b37eb03",
   "dependencies.json": "f7bacab856b4f19a9651ca076597fedbdade7c6d76a372d7d908f9aa225192dc",
   "licenses/HALO-LICENSE.txt": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51",
@@ -247,7 +247,7 @@
   "source/tokenizers/src/processors/template.rs": "f7a120027c11339b2f2cbeb814361469dd21adc0029fe3b4c7c75a68f6f3593d",
   "source/tokenizers/src/tokenizer/added_vocabulary.rs": "d90e62bfb2c54a080588dc7897f1caf701239651cab860c6d6ad5780695ae413",
   "source/tokenizers/src/tokenizer/encoding.rs": "9866cf67379cbffb48e912102da5712fb4f84ff10be1269d60805f901cb781c5",
-  "source/tokenizers/src/tokenizer/mod.rs": "90f15590b9e71386bee3d72ae1b25da440657d38e7d502ae3366dd58b1351333",
+  "source/tokenizers/src/tokenizer/mod.rs": "5166f6ed40e579dbda6d9be49a4860d6c445c974862e4efdcb867b18f6a45b39",
   "source/tokenizers/src/tokenizer/normalizer.rs": "681e1d297376db2163d0cc630eb242004786384a2440b53545cbe7087b64424b",
   "source/tokenizers/src/tokenizer/pattern.rs": "ba84d97619bdc8ab3eb7c56bf997493988a498d0840f78945805a93ddbaaf3cb",
   "source/tokenizers/src/tokenizer/pre_tokenizer.rs": "d0d9a995a495b09b0392fff84b90b5e53c010a666400c7b6d13fad07af02055d",

@@ -83,7 +83,10 @@ def _supports_ids_only(backend: Tokenizer) -> bool:
     proc = json.loads(backend.post_processor.__getstate__())
     return proc.get("type") == "ByteLevel" or (
         proc.get("type") == "TemplateProcessing"
-        and proc.get("single") == [{"Sequence": {"id": "A", "type_id": 0}}]
+        and proc.get("single") in (
+          [{"Sequence": {"id": "A", "type_id": 0}}],
+          [{"SpecialToken":{"id":"<|begin_of_text|>","type_id":0}},{"Sequence":{"id":"A","type_id":0}}],
+        )
     )
 
 
