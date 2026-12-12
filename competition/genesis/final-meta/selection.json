@@ -1,0 +1,32 @@
+{
+  "candidate": "03cc6c3df66b3a444493734c8e54dde904c60b1f",
+  "previous_combined_gate": "failed unchanged",
+  "completed": true,
+  "paired_spark_screen": [
+    0.0823876386484581,
+    0.14767932489451452
+  ],
+  "passed": true,
+  "rows": {
+    "spark": {
+      "kit_unchanged": true,
+      "exact_candidate": true,
+      "checks": true,
+      "speedup": 1.9240117994100299,
+      "base_rate": 3066.3559425978165,
+      "head_rate": 5899.705014749263,
+      "incumbent_gain": 0.09858407079646025,
+      "byte_packed_ok": true
+    },
+    "glimmer": {
+      "kit_unchanged": true,
+      "exact_candidate": true,
+      "checks": true,
+      "speedup": 1.3598329493633174,
+      "base_rate": 3882783.4262613123,
+      "head_rate": 5279936.838271927,
+      "incumbent_gain": 0.2911087866108786,
+      "byte_packed_ok": true
+    }
+  }
+}

@@ -8,24 +8,24 @@
   "description": "Accelerate packed preparation for Muse Spark Open with guarded row acceptance, while preserving the Glimmer tokenizer path.",
   "base_commit": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
   "run": {
-    "command": "sh -c 'set -eu; unset HALO_X_BFD_BITSET HALO_X_TOKEN_BUFFER HALO_X_TOKEN_BUFFER_LIB; export HALO_X5_LOCAL_MAP_PAYLOAD=1 HALO_X_TOKEN_BUFFER=ids HALO_X_TOKEN_BUFFER_LIB=\"$PWD/competition/genesis/x-opt/native.so\"; exec python scripts/benchmarks/reference/compare.py measure muse-spark-open-data-processing-cpu16 --root \"$(mktemp -d)\"'",
+    "command": "sh -c 'set -eu; unset HALO_X_BFD_BITSET; export HALO_X5_LOCAL_MAP_PAYLOAD=0 HALO_X_TOKEN_BUFFER=auto HALO_X_TOKEN_BUFFER_LIB=\"$PWD/competition/genesis/x-opt/native.so\"; exec python scripts/benchmarks/reference/compare.py measure muse-spark-open-data-processing-cpu16 --root \"$(mktemp -d)\"'",
     "config": "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml",
     "hardware": "",
     "gpus": 1,
-    "minutes": 0.65
+    "minutes": 0.5483333333333333
   },
   "result": {
     "metric": "input rows per second over the whole pinned sample on 16 pinned CPUs",
     "unit": "rows/s",
-    "repeats": 5,
-    "baseline": 2630.8173949646152,
-    "value": 5330.7745615437925,
-    "conditions": "Muse Spark Open CPU16. Five cold measured launches per arm and one warmup per arm. Official checks and packed digests passed.",
+    "repeats": 3,
+    "baseline": 3066.3559425978165,
+    "value": 5899.705014749263,
+    "conditions": "Muse Spark Open CPU16. Three measured cold launches per side on the same host and one discarded warmup per side. Compared against the official base. Official checks and exact packed Arrow IPC passed.",
     "points": [
       {
         "label": "whole sample",
-        "baseline": 2630.8173949646152,
-        "value": 5330.7745615437925
+        "baseline": 3066.3559425978165,
+        "value": 5899.705014749263
       }
     ],
     "seed": null
@@ -53,18 +53,18 @@
     "url": "",
     "video": ""
   },
-  "final_review": true,
+  "final_review": false,
   "trajectories": [
     "https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/bf3e98cba18dc2aef0017c8d94bef7d1fa464991/genesis-opt-meta-trajectory.tar.gz"
   ],
   "builds_on": [],
   "writeup": "https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-meta",
   "artifacts": [
-    "competition/genesis/x9/meta/spark-receipt.tar.gz",
-    "competition/genesis/x9/meta/glimmer-receipt.tar.gz",
-    "competition/genesis/x9/meta/spark-result.json",
-    "competition/genesis/x9/meta/glimmer-result.json",
-    "competition/genesis/x9/meta/source-identity.json"
+    "competition/genesis/final-meta/glimmer/result.json",
+    "competition/genesis/final-meta/incumbent-comparisons.json",
+    "competition/genesis/final-meta/selection.json",
+    "competition/genesis/final-meta/source-identity.json",
+    "competition/genesis/final-meta/spark/result.json"
   ],
   "agents": [
     {
@@ -72,14 +72,15 @@
       "model": "gpt-6.2-sol"
     }
   ],
-  "notes": "Spark is the proposed primary result. The exact tree passes Glimmer with row-specific settings, recorded separately. The incumbent Glimmer measurement does not apply to this tree.",
-  "limitations": "The Glimmer comparison uses a different host from the incumbent result. The organizer phase shares and scoring preference for the alternate Meta primary row are unknown.",
+  "notes": "Spark is primary. The same measured source passed the complementary Glimmer row. See the receipts for the exact kit checks and the separate incumbent comparisons.",
+  "limitations": "Single qualification host. Earlier paired native screens also compared with the incumbent. The historic +102.63% result used a different source tree and host. Organizer phase shares are unknown.",
   "extra": {
-    "measured_production_revision": "eaed9b9a2e274bc8848b4e10091d86f802d21d65",
-    "complementary_glimmer_command": "sh -c 'set -eu; unset HALO_X_BFD_BITSET HALO_X_TOKEN_BUFFER HALO_X_TOKEN_BUFFER_LIB; export HALO_X5_LOCAL_MAP_PAYLOAD=0; exec python scripts/benchmarks/reference/compare.py measure muse-glimmer-30b-tokenization-cpu16 --root \"$(mktemp -d)\"'",
-    "complementary_glimmer_receipt_sha256": "7881aed85b987d85cb06954da9c880b7ffe258d6e4183d54a526c410d3778ea7",
+    "measured_production_revision": "03cc6c3df66b3a444493734c8e54dde904c60b1f",
+    "complementary_glimmer_command": "sh -c 'set -eu; unset HALO_X_BFD_BITSET; export HALO_X5_LOCAL_MAP_PAYLOAD=0 HALO_X_TOKEN_BUFFER=auto HALO_X_TOKEN_BUFFER_LIB=\"$PWD/competition/genesis/x-opt/native.so\"; exec python scripts/benchmarks/reference/compare.py run muse-glimmer-30b-tokenization-cpu16 --base b33183caa566f75af85d7d9d71b53f28ac91bd47 --repeats 3 --root \"$(mktemp -d)\"'",
+    "complementary_glimmer_receipt_sha256": "15f423e58fcb7882a39802b21fb10ed35da80bddbbd16ce40f89326522e0adea",
     "model": "unsloth/Muse-Spark-Open-816B-A42B",
     "model_revision": "49cade7b0c6ed297f0434229ac67eea5f9ae1220",
-    "reference_row": "muse-spark-open-data-processing-cpu16"
+    "reference_row": "muse-spark-open-data-processing-cpu16",
+    "measured_production_tree": "62ea59c6442b83f194f81687702f702237756f33"
   }
 }
