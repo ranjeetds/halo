@@ -4,34 +4,34 @@
   "partner_tracks": [
     "modal"
   ],
-  "title": "Fused text tokenization and row acceptance",
-  "description": "Keep accepted text rows in a native batched Arrow map and avoid the second rejection pass.",
+  "title": "Guarded native preparation for Muse Spark Open and Glimmer",
+  "description": "Accelerate packed preparation for Muse Spark Open with guarded row acceptance, while preserving the Glimmer tokenizer path.",
   "base_commit": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
   "run": {
-    "command": "python scripts/benchmarks/reference/compare.py measure muse-glimmer-30b-tokenization-cpu16 --root \"$(mktemp -d)\"",
+    "command": "sh -c 'set -eu; unset HALO_X_BFD_BITSET HALO_X_TOKEN_BUFFER HALO_X_TOKEN_BUFFER_LIB; export HALO_X5_LOCAL_MAP_PAYLOAD=1 HALO_X_TOKEN_BUFFER=ids HALO_X_TOKEN_BUFFER_LIB=\"$PWD/competition/genesis/x-opt/native.so\"; exec python scripts/benchmarks/reference/compare.py measure muse-spark-open-data-processing-cpu16 --root \"$(mktemp -d)\"'",
     "config": "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml",
     "hardware": "",
     "gpus": 1,
-    "minutes": 1.998655
+    "minutes": 0.65
   },
   "result": {
-    "metric": "text-tokens per second over the whole pinned text sample, on 16 pinned CPUs",
-    "unit": "text-tokens/s",
-    "repeats": 3,
-    "baseline": 2936458.4,
-    "value": 4417384.2,
-    "conditions": "reference row muse-glimmer-30b-tokenization-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 3 interleaved repeats per side, base b33183caa566f75af85d7d9d71b53f28ac91bd47, gain 1.5043 (+50.43%): the geometric mean of the speedups of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the head's warm-up launch: whole sample 62.7/54.3, 56.1. Seconds the head's median saves in the clock and from launch to exit: whole sample 11.5/8.4. The head's warm-up launch in the clock over its measured median: whole sample 1.06. CPU seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.66/0.66 by process tree, -/- by cgroup.",
+    "metric": "input rows per second over the whole pinned sample on 16 pinned CPUs",
+    "unit": "rows/s",
+    "repeats": 5,
+    "baseline": 2630.8173949646152,
+    "value": 5330.7745615437925,
+    "conditions": "Muse Spark Open CPU16. Five cold measured launches per arm and one warmup per arm. Official checks and packed digests passed.",
     "points": [
       {
         "label": "whole sample",
-        "baseline": 2936458.4,
-        "value": 4417384.2
+        "baseline": 2630.8173949646152,
+        "value": 5330.7745615437925
       }
     ],
     "seed": null
   },
   "optimization": {
-    "category": "tokenization",
+    "category": "data-processing",
     "dataset": "HuggingFaceFW/fineweb-edu",
     "subset": "sample-10BT",
     "dataset_reason": "",
@@ -53,45 +53,18 @@
     "url": "",
     "video": ""
   },
-  "final_review": true,
+  "final_review": false,
   "trajectories": [
     "https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/bf3e98cba18dc2aef0017c8d94bef7d1fa464991/genesis-opt-meta-trajectory.tar.gz"
   ],
   "builds_on": [],
   "writeup": "https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-meta",
   "artifacts": [
-    "competition/e020-evidence/cross-host.jsonl",
-    "competition/e020-evidence/frozen-confirmation/call.json",
-    "competition/e020-evidence/frozen-confirmation/candidate-commit.txt",
-    "competition/e020-evidence/frozen-confirmation/candidate-patch.sha256",
-    "competition/e020-evidence/frozen-confirmation/command.txt",
-    "competition/e020-evidence/frozen-confirmation/cpu.txt",
-    "competition/e020-evidence/frozen-confirmation/gate.json",
-    "competition/e020-evidence/frozen-confirmation/report.txt",
-    "competition/e020-evidence/frozen-confirmation/resource-use.txt",
-    "competition/e020-evidence/frozen-confirmation/result.json",
-    "competition/e020-evidence/frozen-first/call.json",
-    "competition/e020-evidence/frozen-first/candidate-commit.txt",
-    "competition/e020-evidence/frozen-first/candidate-patch.sha256",
-    "competition/e020-evidence/frozen-first/command.txt",
-    "competition/e020-evidence/frozen-first/cpu.txt",
-    "competition/e020-evidence/frozen-first/gate.json",
-    "competition/e020-evidence/frozen-first/report.txt",
-    "competition/e020-evidence/frozen-first/resource-use.txt",
-    "competition/e020-evidence/frozen-first/result.json",
-    "competition/e020-evidence/production.patch",
-    "competition/e020-evidence/reproduce-comparison.sh",
-    "competition/e020-evidence/stock/call.json",
-    "competition/e020-evidence/stock/candidate-commit.txt",
-    "competition/e020-evidence/stock/candidate-patch.sha256",
-    "competition/e020-evidence/stock/command.txt",
-    "competition/e020-evidence/stock/cpu.txt",
-    "competition/e020-evidence/stock/gate.json",
-    "competition/e020-evidence/stock/report.txt",
-    "competition/e020-evidence/stock/resource-use.txt",
-    "competition/e020-evidence/stock/result.json",
-    "competition/final-cpu-evidence.json",
-    "competition/FINAL-CPU-COVERAGE.md"
+    "competition/genesis/x9/meta/spark-receipt.tar.gz",
+    "competition/genesis/x9/meta/glimmer-receipt.tar.gz",
+    "competition/genesis/x9/meta/spark-result.json",
+    "competition/genesis/x9/meta/glimmer-result.json",
+    "competition/genesis/x9/meta/source-identity.json"
   ],
   "agents": [
     {
@@ -99,11 +72,12 @@
       "model": "gpt-6.2-sol"
     }
   ],
-  "notes": "Modal CPU-only x86_64 allocation, vendor ID AuthenticAMD, 16 vCPUs and 16 map workers. Recorded CPU affinity [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]. Python 3.12.3, datasets 5.0.1, PyArrow 24.0.0, tokenizers 0.23.1, transformers 5.24.1. Physical SKU was unavailable. See competition/e020-evidence/stock/cpu.txt and result.json.",
-  "limitations": "Exact CPU SKU and official hardware field convention are pending.",
+  "notes": "Spark is the proposed primary result. The exact tree passes Glimmer with row-specific settings, recorded separately. The incumbent Glimmer measurement does not apply to this tree.",
+  "limitations": "The Glimmer comparison uses a different host from the incumbent result. The organizer phase shares and scoring preference for the alternate Meta primary row are unknown.",
   "extra": {
-    "model": "meta-models/Muse-Glimmer-30B",
-    "model_revision": "1297fd7dfeac4598948a5d15886968435c81c2b7",
-    "reference_row": "muse-glimmer-30b-tokenization-cpu16"
+    "measured_production_revision": "eaed9b9a2e274bc8848b4e10091d86f802d21d65",
+    "submission_status": "Private proposal pending selected-row and trajectory review",
+    "complementary_glimmer_command": "sh -c 'set -eu; unset HALO_X_BFD_BITSET HALO_X_TOKEN_BUFFER HALO_X_TOKEN_BUFFER_LIB; export HALO_X5_LOCAL_MAP_PAYLOAD=0; exec python scripts/benchmarks/reference/compare.py measure muse-glimmer-30b-tokenization-cpu16 --root \"$(mktemp -d)\"'",
+    "complementary_glimmer_receipt_sha256": "7881aed85b987d85cb06954da9c880b7ffe258d6e4183d54a526c410d3778ea7"
   }
 }

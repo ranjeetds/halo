@@ -1,27 +1,19 @@
 # GENESIS · opt-meta
 
-Branch `opt-meta` in the participant's public fork.
+Proposed public submission branch `ranjeetds/halo:opt-meta`. Private review. Team lead and solo participant: @ranjeetds. The acknowledgment is recorded on the registered private branch.
 
-Team lead and solo participant: @ranjeetds. The participant acknowledgment is recorded on the registered private competition branch.
+The guarded native packed-preparation path targets Muse Spark Open. On the unchanged official CPU16 kit, Spark throughput increased from 2,630.82 to 5,330.77 rows/s (+102.63%) and median whole launch fell from 60.8 to 39.0 seconds. The official checks and packed IPC parity passed across five cold measurements per side and discarded warmups.
 
-## Selected evidence
+The same exact measured revision `eaed9b9a2e274bc8848b4e10091d86f802d21d65` also passed the Glimmer tokenization CPU16 row at 4,633,288.18 to 6,187,653.22 text-tokens/s (+33.55%) with its row-specific settings, over three measured repeats per side and discarded warmups. Organizer-measured phase shares are unavailable.
 
-Source revision `9c4554f03f3f7cc0ba131a3e8d5e68ad2825e16d` on official base `b33183caa566f75af85d7d9d71b53f28ac91bd47`. The exact model and reference row are `meta-models/Muse-Glimmer-30B` and `muse-glimmer-30b-tokenization-cpu16`.
-
-Baseline 2936458.4 and candidate 4417384.2 text-tokens/s over 3 measured repeats. See the manifest and its linked receipts for the scope, checks and limitations.
-
-## Reproduction
-
-```bash
-python scripts/benchmarks/reference/compare.py measure muse-glimmer-30b-tokenization-cpu16 --root "$(mktemp -d)"
+Run Spark with:
+```sh
+sh -c 'set -eu; unset HALO_X_BFD_BITSET HALO_X_TOKEN_BUFFER HALO_X_TOKEN_BUFFER_LIB; export HALO_X5_LOCAL_MAP_PAYLOAD=1 HALO_X_TOKEN_BUFFER=ids HALO_X_TOKEN_BUFFER_LIB="$PWD/competition/genesis/x-opt/native.so"; exec python scripts/benchmarks/reference/compare.py measure muse-spark-open-data-processing-cpu16 --root "$(mktemp -d)"'
 ```
 
-## Attribution and platforms
+Run Glimmer with:
+```sh
+sh -c 'set -eu; unset HALO_X_BFD_BITSET HALO_X_TOKEN_BUFFER HALO_X_TOKEN_BUFFER_LIB; export HALO_X5_LOCAL_MAP_PAYLOAD=0; exec python scripts/benchmarks/reference/compare.py measure muse-glimmer-30b-tokenization-cpu16 --root "$(mktemp -d)"'
+```
 
-Halo and its official benchmark are upstream White Circle work. Model and dataset versions are pinned in the official reference row, under their respective upstream terms. Halo license notices are preserved. Coding agent: Codex (GPT-6).
-
-Modal ran the official CPU16 comparisons, with interleaved repetitions and digests, and the native gang-scheduled two-node tests.
-
-### Official CPU allocation
-
-Modal CPU-only x86_64 allocation, vendor ID AuthenticAMD, 16 vCPUs and 16 map workers. Recorded CPU affinity [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]. Python 3.12.3, datasets 5.0.1, PyArrow 24.0.0, tokenizers 0.23.1, transformers 5.24.1. Physical SKU was unavailable. See competition/e020-evidence/stock/cpu.txt and result.json.
+Modal supplied the timed CPU16 runs. White Circle supplies Halo and the kit, Hugging Face publishes FineWeb-Edu, and Meta supplies the pinned model tokenizers. Native code and dependencies are attributed under `competition/genesis/x-opt/build`. Codex assisted the work.

@@ -1,0 +1,100 @@
+{
+  "archive_sha256": "7881aed85b987d85cb06954da9c880b7ffe258d6e4183d54a526c410d3778ea7",
+  "archive_bytes": 69205,
+  "rows": {
+    "muse-glimmer-30b-tokenization-cpu16": {
+      "head": "eaed9b9a2e274bc8848b4e10091d86f802d21d65",
+      "base": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+      "kit_modified": false,
+      "complete_points": true,
+      "launches": 8,
+      "verdict": {
+        "gain": 1.3354777401304094,
+        "points_measured": 1,
+        "points_outside_noise": 1,
+        "points_fit_on_head_only": [],
+        "failed": [],
+        "pass": true
+      },
+      "base_rate": 4633288.175842026,
+      "head_rate": 6187653.222446457,
+      "unit": "text-tokens",
+      "base_launch_seconds": 40.3,
+      "head_launch_seconds": 32.6,
+      "base_repeats": [
+        4676527.084575854,
+        4633288.175842026,
+        4589307.818986889
+      ],
+      "head_repeats": [
+        6187653.222446457,
+        6199648.70217691,
+        5996753.403181987
+      ],
+      "checks": {
+        "inputs": {
+          "pass": true,
+          "base": {
+            "tokenizer_sha256": "7ca7bd18015536698dfdf8bc372502d1d9325071ecd18613b9dae533277d328e",
+            "sample_sha256": "bb390e0d56cb2fa3db0105866bc7136a7f794910927be9e5fc52fa2e453fbe18",
+            "workers": 16,
+            "cpus_pinned": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "digest_columns": [
+              "input_ids"
+            ]
+          },
+          "repeats": {}
+        },
+        "batch_digests": {
+          "pass": true,
+          "problems": []
+        },
+        "cold_launches": {
+          "limit": 4.0,
+          "base": {
+            "warm_up_s": 21.859,
+            "measured_median_s": 21.789,
+            "ratio": 1.003,
+            "warm_up_launch_s": 39.3
+          },
+          "head": {
+            "warm_up_s": 16.883,
+            "measured_median_s": 16.315,
+            "ratio": 1.035,
+            "warm_up_launch_s": 33.6
+          },
+          "problems": [],
+          "pass": true
+        },
+        "whole_launch": {
+          "clock_saved_s": 5.47,
+          "launch_saved_s": 7.7,
+          "needed_s": -5.89,
+          "margin_s": 13.59,
+          "problems": [],
+          "pass": true
+        }
+      },
+      "noise_margin": 0.037648970786547095,
+      "within_noise": false,
+      "head_gain": 0.33547774013040943
+    }
+  }
+}

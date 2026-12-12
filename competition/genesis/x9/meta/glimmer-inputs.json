@@ -1,0 +1,19 @@
+{
+  "frozen": "20c05ed68d4559443a88a302cfa3d220ef722bf4",
+  "head": "eaed9b9a2e274bc8848b4e10091d86f802d21d65",
+  "library_sha256": null,
+  "model": "meta-models/Muse-Glimmer-30B",
+  "model_revision": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+  "official_rows": [
+    "muse-glimmer-30b-tokenization-cpu16"
+  ],
+  "screen_source_sha256": "db8fea1eeb19ab14812112e375a3997a9e6d411c749cf18ce46178dd94ca72f6",
+  "screen_winner": "candidate",
+  "tokenizer_files": {
+    "tokenizer_config.json": "781e6c74f571642c71202167b67d9255b28cc439bdda1582ff31346182f5a9c5",
+    "config.json": "5a9df2d8a385b3d361ab6ae68d73586f4e775033933bd0cd863fb7f3820e6a14",
+    "tokenizer.json": "c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d",
+    "generation_config.json": "1fa51889b1f8d3659802dedaa27e005b81e5c58483f13ecf13f2d97306bc6e35",
+    "chat_template.jinja": "a76e17585a2ec4f00a4a398a17c9cdf9b9d8a870d5939e21c7ea0b234b92df99"
+  }
+}

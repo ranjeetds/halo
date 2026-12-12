@@ -1,0 +1,10 @@
+{
+  "spark": 2.0262807185884113,
+  "new_glimmer": 1.3354777401304094,
+  "incumbent_glimmer": 1.5043,
+  "break_even_spark_share_over_incumbent_glimmer_share": 0.6618932541590482,
+  "break_even_spark_share_over_same_tree_glimmer_share": 0.49597581246006617,
+  "assumed_same_track_normalizer": true,
+  "official_phase_shares": null,
+  "disposition": "Spark-primary private release proposal. Organizer phase shares and exact scoring for different Meta models are unverified. No Meta public transition authorized."
+}

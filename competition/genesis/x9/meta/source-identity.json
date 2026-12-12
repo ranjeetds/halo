@@ -1,0 +1,83 @@
+{
+  "revision": "eaed9b9a2e274bc8848b4e10091d86f802d21d65",
+  "tree": "d6a03a3b80dcb345df7948a29e9268411cccce3c",
+  "base": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+  "production_files": [
+    {
+      "path": "competition/genesis/x-opt/native.so",
+      "size": 5754768,
+      "sha256": "e6bda84e9e11bee387e3e55c0141764f21b2627c0c2384aa540f34cf81c7bc69"
+    },
+    {
+      "path": "halo/data/pipeline/bfd_bitset.py",
+      "size": 4898,
+      "sha256": "10a87e9388cdf9515c7298840c30cd85d8283ed7dac3c47660d97b7cacb10008"
+    },
+    {
+      "path": "halo/data/pipeline/coordinated_map.py",
+      "size": 27494,
+      "sha256": "3932d6ce01e0aa013f623984d461634f1d7cccd0c008c272162e9195bc6ad29b"
+    },
+    {
+      "path": "halo/data/pipeline/map_payload_file.py",
+      "size": 1862,
+      "sha256": "459ab22a339eebcbdd8225b2c5cb4977326e60c0d49e684d57204d2551374eaf"
+    },
+    {
+      "path": "halo/data/pipeline/native_token_buffer.py",
+      "size": 8765,
+      "sha256": "e074aaab39fb1ac1a1dcc17ff7c2b71d237591cff84ce30fe117b9b797739cbb"
+    },
+    {
+      "path": "halo/data/preprocessed/tokenization.py",
+      "size": 21324,
+      "sha256": "c5d302f169a1811a393e6bb216faddb5f00540b05544726a1feb6c60dd2b8504"
+    }
+  ],
+  "all_changed_paths": [
+    "competition/FINAL-CPU-COVERAGE.md",
+    "competition/SUBMISSION.md",
+    "competition/TECHNICAL-REVIEW.md",
+    "competition/e020-evidence/cross-host.jsonl",
+    "competition/e020-evidence/frozen-confirmation/call.json",
+    "competition/e020-evidence/frozen-confirmation/candidate-commit.txt",
+    "competition/e020-evidence/frozen-confirmation/candidate-patch.sha256",
+    "competition/e020-evidence/frozen-confirmation/command.txt",
+    "competition/e020-evidence/frozen-confirmation/cpu.txt",
+    "competition/e020-evidence/frozen-confirmation/gate.json",
+    "competition/e020-evidence/frozen-confirmation/report.txt",
+    "competition/e020-evidence/frozen-confirmation/resource-use.txt",
+    "competition/e020-evidence/frozen-confirmation/result.json",
+    "competition/e020-evidence/frozen-first/call.json",
+    "competition/e020-evidence/frozen-first/candidate-commit.txt",
+    "competition/e020-evidence/frozen-first/candidate-patch.sha256",
+    "competition/e020-evidence/frozen-first/command.txt",
+    "competition/e020-evidence/frozen-first/cpu.txt",
+    "competition/e020-evidence/frozen-first/gate.json",
+    "competition/e020-evidence/frozen-first/report.txt",
+    "competition/e020-evidence/frozen-first/resource-use.txt",
+    "competition/e020-evidence/frozen-first/result.json",
+    "competition/e020-evidence/production.patch",
+    "competition/e020-evidence/reproduce-comparison.sh",
+    "competition/e020-evidence/stock/call.json",
+    "competition/e020-evidence/stock/candidate-commit.txt",
+    "competition/e020-evidence/stock/candidate-patch.sha256",
+    "competition/e020-evidence/stock/command.txt",
+    "competition/e020-evidence/stock/cpu.txt",
+    "competition/e020-evidence/stock/gate.json",
+    "competition/e020-evidence/stock/report.txt",
+    "competition/e020-evidence/stock/resource-use.txt",
+    "competition/e020-evidence/stock/result.json",
+    "competition/final-cpu-evidence.json",
+    "competition/genesis/x-opt/native.so",
+    "competition/submission.yaml",
+    "halo/data/pipeline/bfd_bitset.py",
+    "halo/data/pipeline/coordinated_map.py",
+    "halo/data/pipeline/map_payload_file.py",
+    "halo/data/pipeline/native_token_buffer.py",
+    "halo/data/preprocessed/tokenization.py"
+  ],
+  "benchmark_kit_equal": true,
+  "bundle_sha256": "d6e8fa7845a2df579d60e9c38e4b61500916dbb72a48b75f88dc23b8a4131d8b",
+  "reference_receipt_sha256": "7b1d0c61b400087c64284c20888a24f51cb0b907bcee70c9e4628a8b81d9551c"
+}

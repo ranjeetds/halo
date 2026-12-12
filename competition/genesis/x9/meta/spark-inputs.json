@@ -1,0 +1,20 @@
+{
+  "frozen": "20c05ed68d4559443a88a302cfa3d220ef722bf4",
+  "head": "eaed9b9a2e274bc8848b4e10091d86f802d21d65",
+  "library_sha256": "e6bda84e9e11bee387e3e55c0141764f21b2627c0c2384aa540f34cf81c7bc69",
+  "model": "unsloth/Muse-Spark-Open-816B-A42B",
+  "model_revision": "49cade7b0c6ed297f0434229ac67eea5f9ae1220",
+  "official_rows": [
+    "muse-spark-open-data-processing-cpu16"
+  ],
+  "screen_source_sha256": "db8fea1eeb19ab14812112e375a3997a9e6d411c749cf18ce46178dd94ca72f6",
+  "screen_winner": "candidate",
+  "tokenizer_files": {
+    "chat_template.jinja": "2341a2d3b1f1b0ac92b6237d46e2fff495109bd3305cacdea54726f5e98411db",
+    "config.json": "4e91fd887cd1f61e59d717f1ec5dea5fa82f4c01f3dca8d7d96b5b29b7b25ea3",
+    "generation_config.json": "6244a915d1aae277c80a3acf8376c5e13906f3007929c4d8f79d1a063936ce26",
+    "special_tokens_map.json": "b9b7eb2450e197210964a9a32275a0ecdfa2b968f2072aee80e9d11cd9bedd7b",
+    "tokenizer.json": "ac2f41ef2444dec82fdc90e334f80543f298535005fe78aec7e8311ef86f84d0",
+    "tokenizer_config.json": "3d02f9e7f11d7d2e053811c35c725f975e36243c18784d91efb9952d189d0250"
+  }
+}
