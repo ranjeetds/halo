@@ -52,7 +52,7 @@ partner:
     and recorded digests and launch checks.
   url: ''
   video: ''
-final_review: false
+final_review: true
 trajectories:
 - https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/bf3e98cba18dc2aef0017c8d94bef7d1fa464991/genesis-opt-hf-trajectory.tar.gz
 builds_on: []
