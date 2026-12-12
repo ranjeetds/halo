@@ -89,8 +89,8 @@ def _supports_ids_only(backend: Tokenizer) -> bool:
 
 def native_text_plan(tokenizer, config, dataset) -> NativeTextPlan | None:
     mode = os.environ.get("HALO_X_TOKEN_BUFFER", "")
-    if mode not in ("", "arena", "ids", "ids-copy"):
-        raise ValueError("HALO_X_TOKEN_BUFFER must be arena, ids, ids-copy or unset")
+    if mode not in ("", "arena", "ids", "ids-copy", "auto"):
+        raise ValueError("HALO_X_TOKEN_BUFFER must be arena, ids, ids-copy, auto or unset")
     if not mode or config.tokenizer_backend != "hf" or dataset.format["type"] is not None:
         return None
     if not _stock_fast_wrapper(tokenizer) or dataset.data.schema.field(config.text_field).type != pa.string():
@@ -99,8 +99,12 @@ def native_text_plan(tokenizer, config, dataset) -> NativeTextPlan | None:
     cap = None if config.pack_sequences else config.max_length - int(eos is not None)
     if any(value is not None and not 0 <= value <= 2**31 - 1 for value in (cap, eos)):
         return None
-    path = Path(os.environ["HALO_X_TOKEN_BUFFER_LIB"]).resolve(strict=True)
     backend = tokenizer.backend_tokenizer
+    if mode == "auto":
+        if not _supports_ids_only(backend):
+            return None
+        mode = "ids"
+    path = Path(os.environ["HALO_X_TOKEN_BUFFER_LIB"]).resolve(strict=True)
     return NativeTextPlan(
         mode=mode,
         library=str(path),

@@ -315,7 +315,11 @@ def _cached_map_or_filter(
         if (
             operation == "map"
             and launcher_global_world_size() == 1
-            and os.environ.get("HALO_X5_LOCAL_MAP_PAYLOAD") == "1"
+            and (
+                bool((cache_key_extras or {}).get("native_token_buffer_ids_only"))
+                if os.environ.get("HALO_X_TOKEN_BUFFER") == "auto"
+                else os.environ.get("HALO_X5_LOCAL_MAP_PAYLOAD") == "1"
+            )
         ):
             from halo.data.pipeline.map_payload_file import FileBackedMapPayload
 
