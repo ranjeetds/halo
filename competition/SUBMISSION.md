@@ -1,27 +1,23 @@
 # GENESIS · opt-nemotron
 
-Branch `opt-nemotron` in the participant's public fork.
+Public submission branch `ranjeetds/halo:opt-nemotron`.
 
 Team lead and solo participant: @ranjeetds. The participant acknowledgment is recorded on the registered private competition branch.
 
 ## Selected evidence
 
-Source revision `0cb0872f49701455f8cfa2604215087dea66bd78` on official base `b33183caa566f75af85d7d9d71b53f28ac91bd47`. The exact model and reference row are `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16` and `nemotron-3.5-lightning-tokenization-cpu16`.
+Measured production revision `55c30ad90cd76518b296de066a9180d8b4d43a82` on official base `b33183caa566f75af85d7d9d71b53f28ac91bd47`. The selected row is `nemotron-3.5-lightning-data-processing-cpu16` for `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16`.
 
-Baseline 3943047.6 and candidate 4710778.0 text-tokens/s over 3 measured repeats. See the manifest and its linked receipts for the scope, checks and limitations.
+The guarded x86-64 native path fuses packed-data preparation while preserving Halo's ordered output. The unchanged official kit recorded 3255.84 to 7652.87 rows/s (+135.05%) on five cold launches per side with discarded warmups. Whole-launch medians fell from 49.2 to 27.8 seconds. All official checks passed and packed IPC bytes matched. See `competition/genesis/x9/nemotron/verified.json` and its raw receipt archive.
 
 ## Reproduction
 
+Use the official Halo 1.3.0 Blackwell image and 16 pinned CPUs. The command loads the prebuilt library inside timed preparation and installs nothing.
+
 ```bash
-python scripts/benchmarks/reference/compare.py measure nemotron-3.5-lightning-tokenization-cpu16 --root "$(mktemp -d)"
+sh -c 'set -eu; unset HALO_X_BFD_BITSET HALO_X_TOKEN_BUFFER HALO_X_TOKEN_BUFFER_LIB; unset HALO_X5_LOCAL_MAP_PAYLOAD; export HALO_X_TOKEN_BUFFER=ids HALO_X_TOKEN_BUFFER_LIB="$PWD/competition/genesis/x-opt/native.so"; exec python scripts/benchmarks/reference/compare.py measure nemotron-3.5-lightning-data-processing-cpu16 --root "$(mktemp -d)"'
 ```
 
 ## Attribution and platforms
 
-Halo and its official benchmark are upstream White Circle work. Model and dataset versions are pinned in the official reference row, under their respective upstream terms. Halo license notices are preserved. Coding agent: Codex (GPT-6).
-
-Modal ran the CPU16 reference confirmation on isolated 16-core workers, with interleaved base and candidate processes and recorded digests and launch checks.
-
-### Official CPU allocation
-
-Modal CPU-only x86_64 allocation, vendor ID AuthenticAMD, 16 vCPUs and 16 map workers. Recorded CPU affinity [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]. Python 3.12.3, datasets 5.0.1, PyArrow 24.0.0, tokenizers 0.23.1, transformers 5.24.1. Physical SKU was unavailable. See competition/e014-independent/cpu.txt and result.json.
+White Circle supplies Halo and the benchmark kit. NVIDIA supplies the model and Hugging Face publishes FineWeb-Edu. The native library's source, lockfile, build command, licenses and attribution are under `competition/genesis/x-opt/build`. Modal hosted the interleaved CPU16 runs. Codex assisted with implementation and qualification. The physical CPU SKU was unavailable. The measurements cover preparation and whole launch.

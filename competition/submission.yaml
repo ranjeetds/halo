@@ -4,34 +4,34 @@
   "partner_tracks": [
     "modal"
   ],
-  "title": "Arrow-native preparation rejection checks",
-  "description": "Read packed integer list offsets and masks in Arrow while preserving row order and selection.",
+  "title": "Native CPU packed preparation for Nemotron",
+  "description": "Fuse the worker preparation path and preserve exact packed Arrow output.",
   "base_commit": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
   "run": {
-    "command": "python scripts/benchmarks/reference/compare.py measure nemotron-3.5-lightning-tokenization-cpu16 --root \"$(mktemp -d)\"",
+    "command": "sh -c 'set -eu; unset HALO_X_BFD_BITSET HALO_X_TOKEN_BUFFER HALO_X_TOKEN_BUFFER_LIB; unset HALO_X5_LOCAL_MAP_PAYLOAD; export HALO_X_TOKEN_BUFFER=ids HALO_X_TOKEN_BUFFER_LIB=\"$PWD/competition/genesis/x-opt/native.so\"; exec python scripts/benchmarks/reference/compare.py measure nemotron-3.5-lightning-data-processing-cpu16 --root \"$(mktemp -d)\"'",
     "config": "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml",
     "hardware": "",
     "gpus": 1,
-    "minutes": 1.181527
+    "minutes": 0.4633333333333333
   },
   "result": {
-    "metric": "text-tokens per second over the whole pinned text sample, on 16 pinned CPUs",
-    "unit": "text-tokens/s",
-    "repeats": 3,
-    "baseline": 3943047.6,
-    "value": 4710778.0,
-    "conditions": "reference row nemotron-3.5-lightning-tokenization-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 3 interleaved repeats per side, base b33183caa566f75af85d7d9d71b53f28ac91bd47, gain 1.1947 (+19.47%): the geometric mean of the speedups of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the head's warm-up launch: whole sample 53.9/49.1, 50.8. Seconds the head's median saves in the clock and from launch to exit: whole sample 4.3/4.8. The head's warm-up launch in the clock over its measured median: whole sample 1.03. CPU seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.72/0.67 by process tree, -/- by cgroup.",
+    "metric": "input rows per second over the whole pinned sample on 16 pinned CPUs",
+    "unit": "rows/s",
+    "repeats": 5,
+    "baseline": 3255.844240411539,
+    "value": 7652.86599831637,
+    "conditions": "CPU16 packed preparation, five measured cold launches per arm plus discarded warmups. All official checks and packed IPC byte parity passed.",
     "points": [
       {
         "label": "whole sample",
-        "baseline": 3943047.6,
-        "value": 4710778.0
+        "baseline": 3255.844240411539,
+        "value": 7652.86599831637
       }
     ],
     "seed": null
   },
   "optimization": {
-    "category": "tokenization",
+    "category": "data-processing",
     "dataset": "HuggingFaceFW/fineweb-edu",
     "subset": "sample-10BT",
     "dataset_reason": "",
@@ -60,6 +60,9 @@
   "builds_on": [],
   "writeup": "https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-nemotron",
   "artifacts": [
+    "competition/genesis/x9/nemotron/verified.json",
+    "competition/genesis/x9/nemotron/qualified-receipt.tar.gz",
+    "competition/genesis/x9/nemotron/source-identity.json",
     "competition/e014-independent/cold-reproduce.json",
     "competition/e014-same-host/run.log",
     "competition/e014-same-host/result.json",
@@ -97,10 +100,11 @@
       "model": "gpt-6.2-sol"
     }
   ],
-  "notes": "Modal CPU-only x86_64 allocation, vendor ID AuthenticAMD, 16 vCPUs and 16 map workers. Recorded CPU affinity [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]. Python 3.12.3, datasets 5.0.1, PyArrow 24.0.0, tokenizers 0.23.1, transformers 5.24.1. Physical SKU was unavailable. See competition/e014-independent/cpu.txt and result.json.",
-  "limitations": "Exact CPU SKU remains unavailable from the provider.",
+  "notes": "Official Halo 1.3.0 Blackwell image, CPU-only on Modal with 16 pinned CPUs and 16 workers. Whole-launch medians were 49.2 s and 27.8 s. Historical tokenization results precede this production revision.",
+  "limitations": "Physical CPU SKU was unavailable. Results measure preparation, with end-to-end training phase shares left to the organizers.",
   "extra": {
     "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
-    "reference_row": "nemotron-3.5-lightning-tokenization-cpu16"
+    "reference_row": "nemotron-3.5-lightning-data-processing-cpu16",
+    "measured_production_revision": "55c30ad90cd76518b296de066a9180d8b4d43a82"
   }
 }

@@ -1,0 +1,105 @@
+{
+  "archive_sha256": "e658c13f06fdf71389344e29241aad5b99a678f46b8cd7d6aecfc952124f42d5",
+  "archive_bytes": 64183,
+  "rows": {
+    "nemotron-3.5-lightning-data-processing-cpu16": {
+      "head": "55c30ad90cd76518b296de066a9180d8b4d43a82",
+      "base": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+      "kit_modified": false,
+      "complete_points": true,
+      "launches": 12,
+      "verdict": {
+        "gain": 2.3505012627228896,
+        "points_measured": 1,
+        "points_outside_noise": 1,
+        "points_fit_on_head_only": [],
+        "failed": [],
+        "pass": true
+      },
+      "base_rate": 3255.844240411539,
+      "head_rate": 7652.86599831637,
+      "unit": "rows",
+      "base_launch_seconds": 49.2,
+      "head_launch_seconds": 27.8,
+      "base_repeats": [
+        3101.929400086854,
+        3291.9643151068244,
+        3362.4747814391394,
+        3141.196795979268,
+        3255.844240411539
+      ],
+      "head_repeats": [
+        7752.538956508257,
+        7726.781023025807,
+        7652.86599831637,
+        7561.436672967864,
+        7539.772298876574
+      ],
+      "checks": {
+        "inputs": {
+          "pass": true,
+          "base": {
+            "tokenizer_sha256": "09cb931bc995f3c3241983c8f224d7a0ba02a985f529216f32ebc1866f8d6ae1",
+            "sample_sha256": "bb390e0d56cb2fa3db0105866bc7136a7f794910927be9e5fc52fa2e453fbe18",
+            "workers": 16,
+            "cpus_pinned": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "digest_columns": [
+              "input_ids",
+              "seq_lengths"
+            ]
+          },
+          "repeats": {}
+        },
+        "batch_digests": {
+          "pass": true,
+          "problems": []
+        },
+        "cold_launches": {
+          "limit": 4.0,
+          "base": {
+            "warm_up_s": 32.969,
+            "measured_median_s": 30.714,
+            "ratio": 1.073,
+            "warm_up_launch_s": 51.5
+          },
+          "head": {
+            "warm_up_s": 14.448,
+            "measured_median_s": 13.067,
+            "ratio": 1.106,
+            "warm_up_launch_s": 30.9
+          },
+          "problems": [],
+          "pass": true
+        },
+        "whole_launch": {
+          "clock_saved_s": 17.65,
+          "launch_saved_s": 21.4,
+          "needed_s": 3.24,
+          "margin_s": 18.16,
+          "problems": [],
+          "pass": true
+        }
+      },
+      "noise_margin": 0.05560443830546411,
+      "within_noise": false,
+      "head_gain": 1.3505012627228896
+    }
+  }
+}

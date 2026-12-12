@@ -1,0 +1,90 @@
+{
+  "revision": "55c30ad90cd76518b296de066a9180d8b4d43a82",
+  "tree": "9ed22449bfb37ad1ed2addd7d438b24eb65b8e87",
+  "base": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+  "production_files": [
+    {
+      "path": "competition/genesis/x-opt/native.so",
+      "size": 5759232,
+      "sha256": "7a366969a11349b97b4d41ca868330f26ed1534055762a177fbb0805ddce40bf"
+    },
+    {
+      "path": "halo/data/pipeline/bfd_bitset.py",
+      "size": 4898,
+      "sha256": "10a87e9388cdf9515c7298840c30cd85d8283ed7dac3c47660d97b7cacb10008"
+    },
+    {
+      "path": "halo/data/pipeline/coordinated_map.py",
+      "size": 26934,
+      "sha256": "afecfa6dbef56471e30bb39fb3bde777e5c68c154378bc937dc42b5b05f9f2b8"
+    },
+    {
+      "path": "halo/data/pipeline/native_token_buffer.py",
+      "size": 8765,
+      "sha256": "e074aaab39fb1ac1a1dcc17ff7c2b71d237591cff84ce30fe117b9b797739cbb"
+    },
+    {
+      "path": "halo/data/preprocessed/tokenization.py",
+      "size": 21324,
+      "sha256": "c5d302f169a1811a393e6bb216faddb5f00540b05544726a1feb6c60dd2b8504"
+    }
+  ],
+  "all_changed_paths": [
+    "competition/FINAL-CPU-COVERAGE.md",
+    "competition/SUBMISSION.md",
+    "competition/TECHNICAL-REVIEW.md",
+    "competition/e011-evidence/candidate-commit.txt",
+    "competition/e011-evidence/candidate-patch.sha256",
+    "competition/e011-evidence/cold-reproduction.json",
+    "competition/e011-evidence/command.txt",
+    "competition/e011-evidence/cpu.txt",
+    "competition/e011-evidence/measured-candidate.patch",
+    "competition/e011-evidence/report.txt",
+    "competition/e011-evidence/resource-use.txt",
+    "competition/e011-evidence/result.json",
+    "competition/e012-confirmation/nemotron-arrow-independent/candidate-commit.txt",
+    "competition/e012-confirmation/nemotron-arrow-independent/candidate-patch.sha256",
+    "competition/e012-confirmation/nemotron-arrow-independent/command.txt",
+    "competition/e012-confirmation/nemotron-arrow-independent/cpu.txt",
+    "competition/e012-confirmation/nemotron-arrow-independent/measured-candidate.patch",
+    "competition/e012-confirmation/nemotron-arrow-independent/report.txt",
+    "competition/e012-confirmation/nemotron-arrow-independent/resource-use.txt",
+    "competition/e012-confirmation/nemotron-arrow-independent/result.json",
+    "competition/e013-rebenchmark/candidate-commit.txt",
+    "competition/e013-rebenchmark/candidate-patch.sha256",
+    "competition/e013-rebenchmark/command.txt",
+    "competition/e013-rebenchmark/cpu.txt",
+    "competition/e013-rebenchmark/report.txt",
+    "competition/e013-rebenchmark/resource-use.txt",
+    "competition/e013-rebenchmark/result.json",
+    "competition/e013-rebenchmark/run.log",
+    "competition/e014-independent/candidate-commit.txt",
+    "competition/e014-independent/candidate-patch.sha256",
+    "competition/e014-independent/cold-reproduce.json",
+    "competition/e014-independent/command.txt",
+    "competition/e014-independent/cpu.txt",
+    "competition/e014-independent/report.txt",
+    "competition/e014-independent/resource-use.txt",
+    "competition/e014-independent/result.json",
+    "competition/e014-independent/run.log",
+    "competition/e014-same-host/candidate-commit.txt",
+    "competition/e014-same-host/candidate-patch.sha256",
+    "competition/e014-same-host/command.txt",
+    "competition/e014-same-host/cpu.txt",
+    "competition/e014-same-host/report.txt",
+    "competition/e014-same-host/resource-use.txt",
+    "competition/e014-same-host/result.json",
+    "competition/e014-same-host/run.log",
+    "competition/final-cpu-evidence.json",
+    "competition/genesis/x-opt/native.so",
+    "competition/production.patch",
+    "competition/submission.yaml",
+    "halo/data/pipeline/bfd_bitset.py",
+    "halo/data/pipeline/coordinated_map.py",
+    "halo/data/pipeline/native_token_buffer.py",
+    "halo/data/preprocessed/tokenization.py"
+  ],
+  "benchmark_kit_equal": true,
+  "bundle_sha256": "f81196ee89466b64c3e26cf5b8ad58299efd1764f93dfba2d4ecfcdceb8c496c",
+  "reference_receipt_sha256": "e658c13f06fdf71389344e29241aad5b99a678f46b8cd7d6aecfc952124f42d5"
+}
