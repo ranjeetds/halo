@@ -53,7 +53,7 @@
     "url": "",
     "video": ""
   },
-  "final_review": false,
+  "final_review": true,
   "trajectories": [
     "https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/bf3e98cba18dc2aef0017c8d94bef7d1fa464991/genesis-opt-meta-trajectory.tar.gz"
   ],
@@ -76,8 +76,10 @@
   "limitations": "The Glimmer comparison uses a different host from the incumbent result. The organizer phase shares and scoring preference for the alternate Meta primary row are unknown.",
   "extra": {
     "measured_production_revision": "eaed9b9a2e274bc8848b4e10091d86f802d21d65",
-    "submission_status": "Private proposal pending selected-row and trajectory review",
     "complementary_glimmer_command": "sh -c 'set -eu; unset HALO_X_BFD_BITSET HALO_X_TOKEN_BUFFER HALO_X_TOKEN_BUFFER_LIB; export HALO_X5_LOCAL_MAP_PAYLOAD=0; exec python scripts/benchmarks/reference/compare.py measure muse-glimmer-30b-tokenization-cpu16 --root \"$(mktemp -d)\"'",
-    "complementary_glimmer_receipt_sha256": "7881aed85b987d85cb06954da9c880b7ffe258d6e4183d54a526c410d3778ea7"
+    "complementary_glimmer_receipt_sha256": "7881aed85b987d85cb06954da9c880b7ffe258d6e4183d54a526c410d3778ea7",
+    "model": "unsloth/Muse-Spark-Open-816B-A42B",
+    "model_revision": "49cade7b0c6ed297f0434229ac67eea5f9ae1220",
+    "reference_row": "muse-spark-open-data-processing-cpu16"
   }
 }

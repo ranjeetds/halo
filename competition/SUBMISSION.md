@@ -1,8 +1,8 @@
 # GENESIS · opt-meta
 
-Proposed public submission branch `ranjeetds/halo:opt-meta`. Private review. Team lead and solo participant: @ranjeetds. The acknowledgment is recorded on the registered private branch.
+Public submission branch `ranjeetds/halo:opt-meta`. Team lead and solo participant: @ranjeetds. The acknowledgment is recorded on the registered private branch.
 
-The guarded native packed-preparation path targets Muse Spark Open. On the unchanged official CPU16 kit, Spark throughput increased from 2,630.82 to 5,330.77 rows/s (+102.63%) and median whole launch fell from 60.8 to 39.0 seconds. The official checks and packed IPC parity passed across five cold measurements per side and discarded warmups.
+The guarded native packed-preparation path targets Muse Spark Open (`unsloth/Muse-Spark-Open-816B-A42B` at `49cade7b0c6ed297f0434229ac67eea5f9ae1220`). On the unchanged official CPU16 kit, Spark throughput increased from 2,630.82 to 5,330.77 rows/s (+102.63%) and median whole launch fell from 60.8 to 39.0 seconds. The official checks and packed IPC parity passed across five cold measurements per side and discarded warmups.
 
 The same exact measured revision `eaed9b9a2e274bc8848b4e10091d86f802d21d65` also passed the Glimmer tokenization CPU16 row at 4,633,288.18 to 6,187,653.22 text-tokens/s (+33.55%) with its row-specific settings, over three measured repeats per side and discarded warmups. Organizer-measured phase shares are unavailable.
 
