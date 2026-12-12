@@ -45,7 +45,7 @@ from halo.hardware import available_cpu_count
 from halo.runtime.collectives import broadcast_from_rank0
 from halo.runtime.consensus import store_join_recorded_failure
 from halo.runtime.filesystem import fs_aware_makedirs, is_fs_load_rank
-from halo.runtime.ranks import get_global_rank, get_local_world_size, is_local_main_process
+from halo.runtime.ranks import get_global_rank, get_local_world_size, is_local_main_process, launcher_global_world_size
 
 logger = logging.getLogger(__name__)
 
@@ -309,24 +309,39 @@ def _cached_map_or_filter(
     )
     # Wrapped after the naming, which reads the bare callable's source and closure. A coroutine function stays bare:
     # datasets' map and filter pick their async path off the callable they are handed.
+    scoped = None
     if _maps_in_workers(num_proc) and not inspect.iscoroutinefunction(fn):
-        fn = _PickledOnceCallable(fn, op_kwargs.pop("fn_kwargs", None), cache_file_name)
+        kw = op_kwargs.pop("fn_kwargs", None)
+        if (
+            operation == "map"
+            and launcher_global_world_size() == 1
+            and os.environ.get("HALO_X5_LOCAL_MAP_PAYLOAD") == "1"
+        ):
+            from halo.data.pipeline.map_payload_file import FileBackedMapPayload
 
-    source = dataset if decode_images else _with_undecoded_images(dataset)
-    if json_typed:
-        work = _typed_map_work(source, fn, desc, op_kwargs, operation_name)
-    else:
-        if json_pinned:
-            fn = build_pinned_map_fn(fn, pinned, batched=op_kwargs.get("batched", False))
-        work = _operation_work(operation, source, fn, desc, op_kwargs)
+            scoped = FileBackedMapPayload(fn, kw, cache_file_name)
+            fn = scoped
+        else:
+            fn = _PickledOnceCallable(fn, kw, cache_file_name)
+    try:
+        source = dataset if decode_images else _with_undecoded_images(dataset)
+        if json_typed:
+            work = _typed_map_work(source, fn, desc, op_kwargs, operation_name)
+        else:
+            if json_pinned:
+                fn = build_pinned_map_fn(fn, pinned, batched=op_kwargs.get("batched", False))
+            work = _operation_work(operation, source, fn, desc, op_kwargs)
 
-    return coordinated_dataset_operation(
-        work,
-        dataset=dataset,
-        operation_name=operation_name,
-        num_proc=num_proc,
-        cache_file_name=cache_file_name,
-    )
+        return coordinated_dataset_operation(
+            work,
+            dataset=dataset,
+            operation_name=operation_name,
+            num_proc=num_proc,
+            cache_file_name=cache_file_name,
+        )
+    finally:
+        if scoped is not None:
+            scoped.close()
 
 
 def coordinated_map(
