@@ -85,7 +85,8 @@
     "https://huggingface.co/datasets/Ranjeet/genesis-gemma-trajectories-sanitized/resolve/3a19ccffd5fd184e035fa97575fb947af0aabd46/genesis-gemma-sanitized-trajectories.tar.gz",
     "https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/6410dda120376a143db477f107febfd6f9974479/supplements/gemma-learning.tar.gz",
     "https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/6410dda120376a143db477f107febfd6f9974479/supplements/reproduction.tar.gz",
-    "https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/c4cc815c11b4903ba49557e18510c7e6387c8c0b/supplements/evaluation-history.tar.gz"
+    "https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/c4cc815c11b4903ba49557e18510c7e6387c8c0b/supplements/evaluation-history.tar.gz",
+    "https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/a557dc43d0f7257bfc028093eddd8fb96a019743/histories/gemma-research.tar.gz"
   ],
   "builds_on": [
     "google/gemma-4-E2B-it at 4adf15748de9e1a0097b6274cee9c15836c41c37",
