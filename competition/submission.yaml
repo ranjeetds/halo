@@ -76,6 +76,7 @@ extra:
   measured_production_tree: cacc7ee43cb3e48c6690fbc07685845971536316
   binary_sha256: 2453fe119d312dd7242e32d276ef9bb58a9f9ea5e0cfff16425e4e2a0a6fcaa1
 result:
+  seed: null
   metric: rows per second over the whole pinned text sample, on 16 pinned CPUs
   unit: rows/s
   repeats: 3
