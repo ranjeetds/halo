@@ -49,6 +49,12 @@ trajectories:
 - https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/f8618e30282f132a5f23b64aa5d0fe09dccbca24/histories/gpu-research.tar.gz
 - https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/f4086c2d9bd4d43e342f6c439129b8d5c423e259/histories/native-cpu.tar.gz
 - https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/50a391ea93ab11b20f415cf73278cb11b06fecbb/histories/cpu-development.tar.gz
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/adeeefe023a7b73a47fefa502336b3b643c41757/recovery/rust.tar.gz
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/1a65641b3a34b8913b6a9e2f4230c62afb3b63ac/recovery/native.tar.gz
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/305b706548c55ab5dc47de04d521aaf0de81231e/recovery/execution.tar.gz
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/ffad50a8a93c8635525193c76f72dcb45b7f1b73/recovery/cpu.tar.gz
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/0ef5ab74aa043e431b5a4e6b777fbfecbe379081/recovery/preparation.tar.gz
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/a8aa647f60d44fb4acb68c80c5830fb723f87956/recovery/training.tar.gz
 builds_on:
 - https://github.com/huggingface/tokenizers/tree/v0.23.1
 - https://github.com/ranjeetds/halo/tree/4964c941f50ce2c6a62e5ddbf1f0ffef37f4475d
