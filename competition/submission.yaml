@@ -43,6 +43,8 @@ trajectories:
 - https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/c4cc815c11b4903ba49557e18510c7e6387c8c0b/supplements/early-cpu.tar.gz
 - https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/c4cc815c11b4903ba49557e18510c7e6387c8c0b/supplements/execution-history.tar.gz
 - https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/c4cc815c11b4903ba49557e18510c7e6387c8c0b/supplements/diagnostic-history.tar.gz
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/155da295bf054436d9a277169b74b47d99ff2e94/supplements/factorial.tar.gz
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/155da295bf054436d9a277169b74b47d99ff2e94/supplements/paired-launches.tar.gz
 builds_on:
 - https://github.com/huggingface/tokenizers/tree/v0.23.1
 - https://github.com/ranjeetds/halo/tree/4964c941f50ce2c6a62e5ddbf1f0ffef37f4475d
