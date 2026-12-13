@@ -31,7 +31,7 @@ partner:
   used: HF Jobs ran the selected CPU16 row and its independent repeat. Modal ran the earlier CPU16 incumbent comparison (three measured repeats per side) used to guide this replacement. No Modal performance attribution for the new row.
   url: https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-meta
   video: ''
-final_review: false
+final_review: true
 trajectories:
 - https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/bf3e98cba18dc2aef0017c8d94bef7d1fa464991/genesis-opt-meta-trajectory.tar.gz
 - competition/genesis/omega/span-session.tar.gz
