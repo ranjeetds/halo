@@ -35,6 +35,9 @@ final_review: true
 trajectories:
 - https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/bf3e98cba18dc2aef0017c8d94bef7d1fa464991/genesis-opt-mistral-trajectory.tar.gz
 - competition/genesis/omega/span-session.tar.gz
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/1f091bf16923265c876118c1b2e64d519f5051d4/supplements/rust-span.tar.gz
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/6410dda120376a143db477f107febfd6f9974479/supplements/cpu-shared.tar.gz
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/6410dda120376a143db477f107febfd6f9974479/supplements/reproduction.tar.gz
 builds_on:
 - https://github.com/huggingface/tokenizers/tree/v0.23.1
 - https://github.com/ranjeetds/halo/tree/4964c941f50ce2c6a62e5ddbf1f0ffef37f4475d
