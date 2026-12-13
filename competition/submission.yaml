@@ -55,6 +55,10 @@ partner:
 final_review: true
 trajectories:
 - https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/bf3e98cba18dc2aef0017c8d94bef7d1fa464991/genesis-opt-gpt-oss-trajectory.tar.gz
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/6410dda120376a143db477f107febfd6f9974479/supplements/cpu-shared.tar.gz
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/6410dda120376a143db477f107febfd6f9974479/supplements/native-buffer.tar.gz
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/6410dda120376a143db477f107febfd6f9974479/supplements/guarded.tar.gz
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/6410dda120376a143db477f107febfd6f9974479/supplements/reproduction.tar.gz
 builds_on: []
 writeup: https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-gpt-oss
 artifacts:
