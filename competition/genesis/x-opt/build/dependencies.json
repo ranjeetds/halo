@@ -1,0 +1,692 @@
+{
+  "target": "x86_64-unknown-linux-gnu",
+  "abi_versions": [
+    "CXXABI_1.3",
+    "GCC_3.0",
+    "GCC_3.3",
+    "GCC_4.2.0",
+    "GLIBC_2.14",
+    "GLIBC_2.16",
+    "GLIBC_2.18",
+    "GLIBC_2.2.5",
+    "GLIBC_2.25",
+    "GLIBC_2.28",
+    "GLIBC_2.29",
+    "GLIBC_2.3",
+    "GLIBC_2.3.4",
+    "GLIBC_2.30",
+    "GLIBC_2.32",
+    "GLIBC_2.33",
+    "GLIBC_2.34",
+    "GLIBC_2.4"
+  ],
+  "crate_count": 84,
+  "archive_bytes": 8478445,
+  "dependencies": {
+    "genesis_token_buffer-0.1.0": {
+      "license_expression": "",
+      "notices": [],
+      "crate_archive_bytes": 0
+    },
+    "tokenizers-0.23.1": {
+      "license_expression": "Apache-2.0",
+      "notices": [
+        "LICENSE"
+      ],
+      "crate_archive_bytes": 196225
+    },
+    "ahash-0.8.17": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 71910
+    },
+    "cfg-if-1.0.5": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 9578
+    },
+    "getrandom-0.4.4": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 50582
+    },
+    "libc-0.2.191": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 855401
+    },
+    "once_cell-1.21.4": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 35010
+    },
+    "serde-1.0.230": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 83171
+    },
+    "serde_core-1.0.230": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 62430
+    },
+    "serde_derive-1.0.230": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 59724
+    },
+    "proc-macro2-1.0.107": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 59588
+    },
+    "unicode-ident-1.0.27": {
+      "license_expression": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT",
+        "LICENSE-UNICODE"
+      ],
+      "crate_archive_bytes": 48807
+    },
+    "quote-1.0.47": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 31622
+    },
+    "syn-3.0.10": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 314214
+    },
+    "zerocopy-0.8.66": {
+      "license_expression": "BSD-2-Clause OR Apache-2.0 OR MIT",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-BSD",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 339592
+    },
+    "version_check-0.9.5": {
+      "license_expression": "MIT/Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 15554
+    },
+    "compact_str-0.9.1": {
+      "license_expression": "MIT",
+      "notices": [
+        "LICENSE"
+      ],
+      "crate_archive_bytes": 88299
+    },
+    "castaway-0.2.4": {
+      "license_expression": "MIT",
+      "notices": [
+        "LICENSE"
+      ],
+      "crate_archive_bytes": 12546
+    },
+    "rustversion-1.0.23": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 21013
+    },
+    "itoa-1.0.19": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 16014
+    },
+    "ryu-1.0.23": {
+      "license_expression": "Apache-2.0 OR BSL-1.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-BOOST"
+      ],
+      "crate_archive_bytes": 52823
+    },
+    "static_assertions-1.1.0": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 18480
+    },
+    "daachorse-1.0.1": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 48583
+    },
+    "dary_heap-0.3.9": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 27054
+    },
+    "derive_builder-0.20.2": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 36661
+    },
+    "derive_builder_macro-0.20.2": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 6360
+    },
+    "derive_builder_core-0.20.2": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 31397
+    },
+    "darling-0.20.11": {
+      "license_expression": "MIT",
+      "notices": [
+        "LICENSE"
+      ],
+      "crate_archive_bytes": 37614
+    },
+    "darling_core-0.20.11": {
+      "license_expression": "MIT",
+      "notices": [
+        "LICENSE"
+      ],
+      "crate_archive_bytes": 68006
+    },
+    "fnv-1.0.7": {
+      "license_expression": "Apache-2.0 / MIT",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 11266
+    },
+    "ident_case-1.0.1": {
+      "license_expression": "MIT/Apache-2.0",
+      "notices": [
+        "LICENSE"
+      ],
+      "crate_archive_bytes": 3492
+    },
+    "strsim-0.11.1": {
+      "license_expression": "MIT",
+      "notices": [
+        "LICENSE"
+      ],
+      "crate_archive_bytes": 14266
+    },
+    "syn-2.0.119": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 307407
+    },
+    "darling_macro-0.20.11": {
+      "license_expression": "MIT",
+      "notices": [
+        "LICENSE"
+      ],
+      "crate_archive_bytes": 2532
+    },
+    "esaxx-rs-0.1.10": {
+      "license_expression": "Apache-2.0",
+      "notices": [
+        "LICENSE"
+      ],
+      "crate_archive_bytes": 175210
+    },
+    "cc-1.14.0": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 158947
+    },
+    "find-msvc-tools-0.1.18": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 33376
+    },
+    "shlex-2.0.1": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 19332
+    },
+    "getrandom-0.3.4": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 50932
+    },
+    "indicatif-0.18.6": {
+      "license_expression": "MIT",
+      "notices": [
+        "LICENSE"
+      ],
+      "crate_archive_bytes": 70598
+    },
+    "console-0.16.8": {
+      "license_expression": "MIT",
+      "notices": [
+        "LICENSE"
+      ],
+      "crate_archive_bytes": 42146
+    },
+    "unicode-width-0.2.3": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "COPYRIGHT",
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 209503
+    },
+    "portable-atomic-1.15.0": {
+      "license_expression": "Apache-2.0 OR MIT",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 202705
+    },
+    "unit-prefix-0.5.2": {
+      "license_expression": "MIT",
+      "notices": [
+        "LICENSE"
+      ],
+      "crate_archive_bytes": 8041
+    },
+    "itertools-0.14.0": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 152715
+    },
+    "either-1.19.0": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 22501
+    },
+    "log-0.4.35": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 54093
+    },
+    "macro_rules_attribute-0.2.3": {
+      "license_expression": "Apache-2.0 OR MIT OR Zlib",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT",
+        "LICENSE-ZLIB"
+      ],
+      "crate_archive_bytes": 15329
+    },
+    "macro_rules_attribute-proc_macro-0.2.3": {
+      "license_expression": "Apache-2.0 OR MIT OR Zlib",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT",
+        "LICENSE-ZLIB"
+      ],
+      "crate_archive_bytes": 8272
+    },
+    "pastey-0.2.3": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 20361
+    },
+    "monostate-0.1.18": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 15992
+    },
+    "monostate-impl-0.1.18": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 7862
+    },
+    "onig-6.5.3": {
+      "license_expression": "MIT",
+      "notices": [
+        "LICENSE.md"
+      ],
+      "crate_archive_bytes": 32075
+    },
+    "bitflags-2.13.2": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 51678
+    },
+    "onig_sys-69.9.3": {
+      "license_expression": "MIT",
+      "notices": [
+        "LICENSE.md",
+        "oniguruma/COPYING"
+      ],
+      "crate_archive_bytes": 657340
+    },
+    "pkg-config-0.3.34": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 21370
+    },
+    "paste-1.0.15": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 18374
+    },
+    "rand-0.9.5": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "COPYRIGHT",
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 100216
+    },
+    "rand_chacha-0.9.0": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "COPYRIGHT",
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 18258
+    },
+    "ppv-lite86-0.2.21": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 22522
+    },
+    "rand_core-0.9.5": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "COPYRIGHT",
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 24129
+    },
+    "rayon-1.12.0": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 183391
+    },
+    "rayon-core-1.13.0": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 73151
+    },
+    "crossbeam-deque-0.8.8": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 24634
+    },
+    "crossbeam-epoch-0.9.21": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 47936
+    },
+    "crossbeam-utils-0.8.23": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 47174
+    },
+    "rayon-cond-0.4.0": {
+      "license_expression": "Apache-2.0/MIT",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 10659
+    },
+    "regex-1.13.2": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 162594
+    },
+    "aho-corasick-1.1.5": {
+      "license_expression": "Unlicense OR MIT",
+      "notices": [
+        "COPYING",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 184315
+    },
+    "memchr-2.8.4": {
+      "license_expression": "Unlicense OR MIT",
+      "notices": [
+        "COPYING",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 99413
+    },
+    "regex-automata-0.4.19": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 630798
+    },
+    "regex-syntax-0.8.12": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT",
+        "src/unicode_tables/LICENSE-UNICODE"
+      ],
+      "crate_archive_bytes": 359630
+    },
+    "serde_json-1.0.157": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 160492
+    },
+    "zmij-1.0.23": {
+      "license_expression": "MIT",
+      "notices": [
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 28612
+    },
+    "spm_precompiled-0.1.4": {
+      "license_expression": "Apache-2.0",
+      "notices": [
+        "LICENSE"
+      ],
+      "crate_archive_bytes": 557527
+    },
+    "base64-0.13.1": {
+      "license_expression": "MIT/Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 61002
+    },
+    "nom-7.1.3": {
+      "license_expression": "MIT",
+      "notices": [
+        "LICENSE"
+      ],
+      "crate_archive_bytes": 117570
+    },
+    "minimal-lexical-0.2.1": {
+      "license_expression": "MIT/Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT",
+        "LICENSE.md"
+      ],
+      "crate_archive_bytes": 94841
+    },
+    "unicode-segmentation-1.14.0": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "COPYRIGHT",
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 119150
+    },
+    "thiserror-2.0.21": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 29021
+    },
+    "thiserror-impl-2.0.21": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 21637
+    },
+    "unicode-normalization-alignments-0.1.12": {
+      "license_expression": "MIT/Apache-2.0",
+      "notices": [
+        "COPYRIGHT",
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 91546
+    },
+    "smallvec-1.16.6": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 34956
+    },
+    "unicode_categories-0.1.1": {
+      "license_expression": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "crate_archive_bytes": 87298
+    }
+  }
+}

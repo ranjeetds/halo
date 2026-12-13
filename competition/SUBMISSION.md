@@ -1,27 +1,28 @@
 # GENESIS · opt-mistral
 
-Branch `opt-mistral` in the participant's public fork.
+Team lead: @ranjeetds. Solo entry on the public branch opt-mistral. The participant acknowledgment remains on the registered private branch.
 
-Team lead and solo participant: @ranjeetds. The participant acknowledgment is recorded on the registered private competition branch.
+Consume original regex boundaries in Rust and feed byte-level text directly into the existing BPE ID path. Keep added-token handling, fallback routing and packed order.
 
-## Selected evidence
+## Measurements
 
-Source revision `65c98b44f0ebf6c0bf080593df2c49dc975e9a0f` on official base `b33183caa566f75af85d7d9d71b53f28ac91bd47`. The exact model and reference row are `mistralai/Mistral-Small-4-119B-2603` and `mistral-small-4-data-processing-cpu16`.
+- Initial mistral-small-4-data-processing-cpu16 · 1,413.9 → 3,600.9 rows/s (+154.68%).
+- Confirmation mistral-small-4-data-processing-cpu16 · 1,509.3 → 5,074.9 rows/s (+236.25%).
 
-Baseline 4236.9 and candidate 5490.6 rows/s over 3 measured repeats. See the manifest and its linked receipts for the scope, checks and limitations.
-
-## Reproduction
+Same-host paired ratios against the incumbent in reverse orders were 2.732× and 2.574×.
 
 ```bash
-python scripts/benchmarks/reference/compare.py measure mistral-small-4-data-processing-cpu16 --root "$(mktemp -d)"
+sh -c 'set -eu; unset HALO_X_BFD_BITSET; export HALO_X5_LOCAL_MAP_PAYLOAD=0 HALO_X_TOKEN_BUFFER=auto HALO_X_TOKEN_BUFFER_LIB="$PWD/competition/genesis/x-opt/native.so"; exec python scripts/benchmarks/reference/compare.py measure mistral-small-4-data-processing-cpu16 --root "$(mktemp -d)"'
 ```
 
-## Attribution and platforms
+## Source and correctness
 
-Halo and its official benchmark are upstream White Circle work. Model and dataset versions are pinned in the official reference row, under their respective upstream terms. Halo license notices are preserved. Coding agent: Codex (GPT-6).
+Measured revision 13816fb7161cd906c768b17406ccb18b58e76218, tree cacc7ee43cb3e48c6690fbc07685845971536316. Use Halo 1.3.0 on x86-64 with 16 pinned workers. The command runs on base b33183caa566f75af85d7d9d71b53f28ac91bd47 and head. The kit and row files are unchanged. The library loads inside preparation. Its independent rebuild and selected binary both hash to 2453fe119d312dd7242e32d276ef9bb58a9f9ea5e0cfff16425e4e2a0a6fcaa1. Source, notices, lockfile and BUILD.sh are in competition/genesis/x-opt/build.
 
-Modal ran the CPU16 reference confirmation on isolated 16-core workers, with interleaved base and candidate processes and recorded digests and launch checks.
+The direct path requires isolated, non-inverted Split followed by ByteLevel without prefix insertion or a second regex. Other configurations use the original path. Glimmer omits BOS only under the original add_special_tokens=False contract. We compared 12,112 token sequences and checked ordered official digests. Neither IPC byte parity nor GPU acceleration is claimed here.
 
-### Official CPU allocation
+One shared implementation for opt-meta and opt-mistral. Primary numbers are the initial complete report. Raw receipts retain full precision. Existing trajectories cover earlier work. The supplement contains eight scoped original coding calls and omits unrelated activity and private outputs.
 
-Modal CPU-only x86_64 allocation, vendor ID AuthenticAMD, 16 vCPUs and 16 map workers. Recorded CPU affinity [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]. Python 3.12.3, datasets 5.0.1, PyArrow 24.0.0, tokenizers 0.23.1, transformers 5.24.1. Physical SKU was unavailable. See competition/e014-independent/cpu.txt and result.json.
+## Platforms used
+
+HF Jobs ran the selected CPU16 row and its independent repeat. Modal ran the earlier CPU16 incumbent comparison (three measured repeats per side) used to guide this replacement. No Modal performance attribution for the new row. Hugging Face supplies the reference dataset and tokenizer assets. The kit runs three measured cold launches per side plus one warmup per side. Tokenizers 0.23.1 supplies the regex, byte mapping and BPE implementation. Codex assisted implementation and verification.

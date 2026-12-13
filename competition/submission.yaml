@@ -1,98 +1,81 @@
-{
-  "schema": 1,
-  "track": "opt-mistral",
-  "partner_tracks": [
-    "modal"
-  ],
-  "title": "Arrow-native preparation rejection checks",
-  "description": "Batch fast-tokenizer text rows and filter tokenized rows using Arrow lists while preserving ordered token IDs and packed document boundaries.",
-  "base_commit": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
-  "run": {
-    "command": "python scripts/benchmarks/reference/compare.py measure mistral-small-4-data-processing-cpu16 --root \"$(mktemp -d)\"",
-    "config": "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml",
-    "hardware": "",
-    "gpus": 1,
-    "minutes": 1.396121
-  },
-  "result": {
-    "metric": "rows per second over the whole pinned text sample, on 16 pinned CPUs",
-    "unit": "rows/s",
-    "repeats": 3,
-    "baseline": 4236.9,
-    "value": 5490.6,
-    "conditions": "reference row mistral-small-4-data-processing-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 3 interleaved repeats per side, base b33183caa566f75af85d7d9d71b53f28ac91bd47, gain 1.2959 (+29.59%): the geometric mean of the speedups of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the head's warm-up launch: whole sample 42.8/38.0, 43.2. Seconds the head's median saves in the clock and from launch to exit: whole sample 5.4/4.8. The head's warm-up launch in the clock over its measured median: whole sample 1.21. CPU seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.65/0.57 by process tree, -/- by cgroup.",
-    "points": [
-      {
-        "label": "whole sample",
-        "baseline": 4236.9,
-        "value": 5490.6
-      }
-    ],
-    "seed": null
-  },
-  "optimization": {
-    "category": "data-processing",
-    "dataset": "HuggingFaceFW/fineweb-edu",
-    "subset": "sample-10BT",
-    "dataset_reason": "",
-    "post": ""
-  },
-  "finetune": {
-    "checkpoint": "",
-    "recipe": "",
-    "command": "",
-    "dataset": "",
-    "dataset_code": "",
-    "generated_with": [],
-    "eval_command": "",
-    "eval_data": "",
-    "post": ""
-  },
-  "partner": {
-    "used": "Modal ran the CPU16 reference confirmation on isolated 16-core workers, with interleaved base and candidate processes and recorded digests and launch checks.",
-    "url": "",
-    "video": ""
-  },
-  "final_review": true,
-  "trajectories": [
-    "https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/bf3e98cba18dc2aef0017c8d94bef7d1fa464991/genesis-opt-mistral-trajectory.tar.gz"
-  ],
-  "builds_on": [],
-  "writeup": "https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-mistral",
-  "artifacts": [
-    "competition/e014-independent/cold-reproduce.json",
-    "competition/e014-independent/run.log",
-    "competition/e014-independent/result.json",
-    "competition/e014-independent/resource-use.txt",
-    "competition/e014-independent/report.txt",
-    "competition/e014-independent/cpu.txt",
-    "competition/e014-independent/command.txt",
-    "competition/e014-independent/candidate-patch.sha256",
-    "competition/e014-independent/candidate-commit.txt",
-    "competition/e013-rebenchmark/run.log",
-    "competition/e013-rebenchmark/result.json",
-    "competition/e013-rebenchmark/resource-use.txt",
-    "competition/e013-rebenchmark/report.txt",
-    "competition/e013-rebenchmark/cpu.txt",
-    "competition/e013-rebenchmark/command.txt",
-    "competition/e013-rebenchmark/candidate-patch.sha256",
-    "competition/e013-rebenchmark/candidate-commit.txt",
-    "competition/e012-confirmation/mistral-combined-independent/result.json",
-    "competition/e011-evidence/cold-reproduction.json",
-    "competition/e011-evidence/result.json",
-    "competition/final-cpu-evidence.json",
-    "competition/FINAL-CPU-COVERAGE.md"
-  ],
-  "agents": [
-    {
-      "name": "Codex",
-      "model": "gpt-6.2-sol"
-    }
-  ],
-  "notes": "Modal CPU-only x86_64 allocation, vendor ID AuthenticAMD, 16 vCPUs and 16 map workers. Recorded CPU affinity [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]. Python 3.12.3, datasets 5.0.1, PyArrow 24.0.0, tokenizers 0.23.1, transformers 5.24.1. Physical SKU was unavailable. See competition/e014-independent/cpu.txt and result.json.",
-  "limitations": "Exact CPU SKU remains unavailable from the provider.",
-  "extra": {
-    "model": "mistralai/Mistral-Small-4-119B-2603",
-    "reference_row": "mistral-small-4-data-processing-cpu16"
-  }
-}
+schema: 1
+track: opt-mistral
+partner_tracks:
+- modal
+title: Isolated regex spans for Mistral Small 4 preparation
+description: Consume original regex boundaries in Rust and feed byte-level text directly into the existing BPE ID path. Keep added-token handling, fallback routing and packed order.
+base_commit: b33183caa566f75af85d7d9d71b53f28ac91bd47
+run:
+  command: sh -c 'set -eu; unset HALO_X_BFD_BITSET; export HALO_X5_LOCAL_MAP_PAYLOAD=0 HALO_X_TOKEN_BUFFER=auto HALO_X_TOKEN_BUFFER_LIB="$PWD/competition/genesis/x-opt/native.so"; exec python scripts/benchmarks/reference/compare.py measure mistral-small-4-data-processing-cpu16 --root "$(mktemp -d)"'
+  config: scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml
+  hardware: ''
+  gpus: 1
+  minutes: 0.965
+optimization:
+  category: data-processing
+  dataset: HuggingFaceFW/fineweb-edu
+  subset: sample-10BT
+  dataset_reason: ''
+  post: ''
+finetune:
+  checkpoint: ''
+  recipe: ''
+  command: ''
+  dataset: ''
+  dataset_code: ''
+  generated_with: []
+  eval_command: ''
+  eval_data: ''
+  post: ''
+partner:
+  used: HF Jobs ran the selected CPU16 row and its independent repeat. Modal ran the earlier CPU16 incumbent comparison (three measured repeats per side) used to guide this replacement. No Modal performance attribution for the new row.
+  url: https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-mistral
+  video: ''
+final_review: false
+trajectories:
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/bf3e98cba18dc2aef0017c8d94bef7d1fa464991/genesis-opt-mistral-trajectory.tar.gz
+- competition/genesis/omega/span-session.tar.gz
+builds_on:
+- https://github.com/huggingface/tokenizers/tree/v0.23.1
+- https://github.com/ranjeetds/halo/tree/4964c941f50ce2c6a62e5ddbf1f0ffef37f4475d
+writeup: https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-mistral
+artifacts:
+- competition/genesis/omega/differential.py
+- competition/genesis/omega/differential.txt
+- competition/genesis/omega/span-kit-mistral/report.txt
+- competition/genesis/omega/span-kit-mistral/result.json
+- competition/genesis/omega/span-repeat-mistral/report.txt
+- competition/genesis/omega/span-repeat-mistral/result.json
+agents:
+- name: Codex
+  model: gpt-6.2-sol
+- name: Codex
+  model: gpt-6.3-astra
+notes: One shared implementation for opt-meta and opt-mistral. Primary numbers are the initial complete report. Raw receipts retain full precision. Existing trajectories cover earlier work. The supplement contains eight scoped original coding calls and omits unrelated activity and private outputs.
+limitations: CPU16 only. Physical CPU models and organizer phase weights are unknown. Independent allocations varied. No GPU result applies to this tree.
+extra:
+  model: mistralai/Mistral-Small-4-119B-2603
+  model_revision: a11f36bebf709121056b1dbcc943d1c6afbe494d
+  reference_row: mistral-small-4-data-processing-cpu16
+  measured_production_revision: 13816fb7161cd906c768b17406ccb18b58e76218
+  measured_production_tree: cacc7ee43cb3e48c6690fbc07685845971536316
+  binary_sha256: 2453fe119d312dd7242e32d276ef9bb58a9f9ea5e0cfff16425e4e2a0a6fcaa1
+result:
+  metric: rows per second over the whole pinned text sample, on 16 pinned CPUs
+  unit: rows/s
+  repeats: 3
+  baseline: 1413.9
+  value: 3600.9
+  conditions: 'reference row mistral-small-4-data-processing-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16
+    map workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 3 interleaved
+    repeats per side, base b33183caa566f75af85d7d9d71b53f28ac91bd47, gain 2.5468 (+154.68%): the geometric mean of the speedups
+    of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every
+    repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the
+    head''s warm-up launch: whole sample 102.9/57.9, 51.1. Seconds the head''s median saves in the clock and from launch to
+    exit: whole sample 43.0/45.0. The head''s warm-up launch in the clock over its measured median: whole sample 0.78. CPU
+    seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.58/0.32 by process tree, -/- by cgroup.'
+  points:
+  - label: whole sample
+    baseline: 1413.9
+    value: 3600.9
+

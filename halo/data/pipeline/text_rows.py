@@ -2,11 +2,9 @@
 
 import functools
 from collections.abc import Callable
-from copy import deepcopy
 from typing import Any
 
 from transformers import PreTrainedTokenizer
-from transformers.tokenization_utils_tokenizers import TokenizersBackend
 
 from halo.data.chat_render import (
     render_chat_template,
@@ -154,14 +152,6 @@ def build_chat_row_processor(
     return process_row
 
 
-def _format_raw_text_ids(ids: list[int], cap: int | None, eos_id: int | None) -> dict[str, list[int]]:
-    if cap is not None and len(ids) > cap:
-        ids = ids[:cap]
-    if eos_id is not None:
-        ids = ids + [eos_id]
-    return {"input_ids": ids, "attention_mask": [1] * len(ids)}
-
-
 def build_text_row_processor(
     tokenizer: PreTrainedTokenizer,
     max_length: int,
@@ -172,73 +162,21 @@ def build_text_row_processor(
     """Row map for raw-text (pretraining) documents: a trailing EOS per document so packing keeps boundaries, the typed
     rejection row for empty text. ``truncate=False`` when packing leaves the overflow to the strategy (``bfd_split``
     keeps it, ``bfd`` drops it)."""
-    eos_id = tokenizer.eos_token_id if append_eos else None
-    # Reserve the last slot for EOS so an at/over-max_length document keeps it.
-    cap = max_length - int(eos_id is not None) if truncate else None
+    eos_id = tokenizer.eos_token_id
 
     def process_row(row: dict[str, Any]) -> dict[str, Any]:
         text = row.get(text_field)
         if not isinstance(text, str) or not text:
             return build_rejection_row()
         ids = tokenizer(text, add_special_tokens=False, truncation=False)["input_ids"]
-        return _format_raw_text_ids(ids, cap, eos_id)
+        add_eos = append_eos and eos_id is not None
+        # Reserve the last slot for EOS before appending, so an at/over-max_length doc keeps its EOS.
+        if truncate:
+            cap = max_length - 1 if add_eos else max_length
+            if len(ids) > cap:
+                ids = ids[:cap]
+        if add_eos:
+            ids = ids + [eos_id]
+        return {"input_ids": ids, "attention_mask": [1] * len(ids)}
 
     return process_row
-
-
-def build_text_batch_processor(
-    tokenizer: PreTrainedTokenizer,
-    max_length: int,
-    text_field: str,
-    append_eos: bool,
-    truncate: bool,
-) -> Callable[[dict[str, list[Any]]], dict[str, list[list[int]]]]:
-    """Batch raw documents through the fast tokenizer while preserving row rejection and boundaries."""
-    eos_id = tokenizer.eos_token_id if append_eos else None
-    cap = max_length - int(eos_id is not None) if truncate else None
-    isolated_backend = None
-    split_special_tokens = getattr(tokenizer, "split_special_tokens", False)
-    wrapper_methods = (
-        "__call__", "_encode_plus", "_get_padding_truncation_strategies",
-        "_convert_encoding", "set_truncation_and_padding",
-    )
-    uses_stock_wrapper = type(tokenizer).__module__.startswith("transformers.") and all(
-        getattr(type(tokenizer), name, None) is getattr(TokenizersBackend, name)
-        and name not in vars(tokenizer)
-        for name in wrapper_methods
-    )
-    if uses_stock_wrapper:
-        backend = tokenizer.backend_tokenizer
-        if hasattr(backend, "encode_batch_fast"):
-            # Offline raw rows use token IDs only. Keep this worker's padding, truncation and offsets separate
-            # from other users of the wrapper's backend.
-            isolated_backend = deepcopy(backend)
-            isolated_backend.no_padding()
-            isolated_backend.no_truncation()
-            isolated_backend.encode_special_tokens = split_special_tokens
-
-    def process_batch(batch):
-        texts = batch.get(text_field)
-        if texts is None:
-            texts = [None] * len(next(iter(batch.values()), ()))
-        valid = [isinstance(text, str) and bool(text) for text in texts]
-        documents = [text for text, accepted in zip(texts, valid, strict=True) if accepted]
-        if not documents:
-            encoded = []
-        elif isolated_backend is None:
-            encoded = [
-                tokenizer(document, add_special_tokens=False, truncation=False)["input_ids"]
-                for document in documents
-            ]
-        else:
-            if isolated_backend.encode_special_tokens != split_special_tokens:
-                isolated_backend.encode_special_tokens = split_special_tokens
-            encoded = [item.ids for item in isolated_backend.encode_batch_fast(documents, add_special_tokens=False)]
-        ids_iter = iter(encoded)
-        rows = [
-            _format_raw_text_ids(next(ids_iter), cap, eos_id) if accepted else build_rejection_row()
-            for accepted in valid
-        ]
-        return {name: [row[name] for row in rows] for name in ("input_ids", "attention_mask")}
-
-    return process_batch

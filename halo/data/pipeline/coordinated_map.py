@@ -24,6 +24,7 @@ from datasets import fingerprint as hf_fingerprint
 from multiprocess.reduction import ForkingPickler
 from trl.data_utils import _pack_bfd, _pack_wrapped
 
+from halo.data.pipeline.bfd_bitset import pack_integer_table
 from halo.data.pipeline.map_cache_key import (
     map_cache_file_name,
     packed_cache_file_name,
@@ -44,7 +45,7 @@ from halo.hardware import available_cpu_count
 from halo.runtime.collectives import broadcast_from_rank0
 from halo.runtime.consensus import store_join_recorded_failure
 from halo.runtime.filesystem import fs_aware_makedirs, is_fs_load_rank
-from halo.runtime.ranks import get_global_rank, get_local_world_size, is_local_main_process
+from halo.runtime.ranks import get_global_rank, get_local_world_size, is_local_main_process, launcher_global_world_size
 
 logger = logging.getLogger(__name__)
 
@@ -308,24 +309,43 @@ def _cached_map_or_filter(
     )
     # Wrapped after the naming, which reads the bare callable's source and closure. A coroutine function stays bare:
     # datasets' map and filter pick their async path off the callable they are handed.
+    scoped = None
     if _maps_in_workers(num_proc) and not inspect.iscoroutinefunction(fn):
-        fn = _PickledOnceCallable(fn, op_kwargs.pop("fn_kwargs", None), cache_file_name)
+        kw = op_kwargs.pop("fn_kwargs", None)
+        if (
+            operation == "map"
+            and launcher_global_world_size() == 1
+            and (
+                bool((cache_key_extras or {}).get("native_token_buffer_ids_only"))
+                if os.environ.get("HALO_X_TOKEN_BUFFER") == "auto"
+                else os.environ.get("HALO_X5_LOCAL_MAP_PAYLOAD") == "1"
+            )
+        ):
+            from halo.data.pipeline.map_payload_file import FileBackedMapPayload
 
-    source = dataset if decode_images else _with_undecoded_images(dataset)
-    if json_typed:
-        work = _typed_map_work(source, fn, desc, op_kwargs, operation_name)
-    else:
-        if json_pinned:
-            fn = build_pinned_map_fn(fn, pinned, batched=op_kwargs.get("batched", False))
-        work = _operation_work(operation, source, fn, desc, op_kwargs)
+            scoped = FileBackedMapPayload(fn, kw, cache_file_name)
+            fn = scoped
+        else:
+            fn = _PickledOnceCallable(fn, kw, cache_file_name)
+    try:
+        source = dataset if decode_images else _with_undecoded_images(dataset)
+        if json_typed:
+            work = _typed_map_work(source, fn, desc, op_kwargs, operation_name)
+        else:
+            if json_pinned:
+                fn = build_pinned_map_fn(fn, pinned, batched=op_kwargs.get("batched", False))
+            work = _operation_work(operation, source, fn, desc, op_kwargs)
 
-    return coordinated_dataset_operation(
-        work,
-        dataset=dataset,
-        operation_name=operation_name,
-        num_proc=num_proc,
-        cache_file_name=cache_file_name,
-    )
+        return coordinated_dataset_operation(
+            work,
+            dataset=dataset,
+            operation_name=operation_name,
+            num_proc=num_proc,
+            cache_file_name=cache_file_name,
+        )
+    finally:
+        if scoped is not None:
+            scoped.close()
 
 
 def coordinated_map(
@@ -520,11 +540,20 @@ def coordinated_map_and_filter(
     return filtered
 
 
-def _pack_batches(batch_starts: pa.Table, rows: Dataset, seq_length: int, strategy: str) -> pa.Table:
+def _pack_batches(
+    batch_starts: pa.Table, rows: Dataset, seq_length: int, strategy: str, *, bitset: bool = False
+) -> pa.Table:
     """Packed rows of each ``_PACK_BATCH_ROWS``-row batch from a ``batch_start``, packed alone as in TRL's map."""
     packer = _TRL_PACKERS[strategy]
     starts = batch_starts.column("batch_start").to_pylist()
-    return pa.concat_tables([packer(rows[start : start + _PACK_BATCH_ROWS], seq_length) for start in starts])
+    if not bitset:
+        return pa.concat_tables([packer(rows[start : start + _PACK_BATCH_ROWS], seq_length) for start in starts])
+    tables = []
+    for start in starts:
+        table = rows[start : start + _PACK_BATCH_ROWS]
+        packed = pack_integer_table(table, seq_length)
+        tables.append(packed if packed is not None else packer(table, seq_length))
+    return pa.concat_tables(tables)
 
 
 def coordinated_pack(
@@ -542,13 +571,16 @@ def coordinated_pack(
     operation_name = f"packing the {split} split"
     documents = dataset.remove_columns("attention_mask") if "attention_mask" in dataset.column_names else dataset
     # Wrapped rows once packed without ``seq_lengths``: a distinct name never serves those.
+    bitset = strategy == "bfd" and os.environ.get("HALO_X_BFD_BITSET") == "1"
     cache_strategy = "wrapped_documents" if strategy == "wrapped" else strategy
+    if bitset:
+        cache_strategy = "bfd_x_bitset_v1"
     cache_file_name = packed_cache_file_name(documents, cache_strategy, seq_length, split)
     # Workers split the map's input contiguously at any boundary, so its rows are the batches, never the documents.
     batch_starts = Dataset.from_dict({"batch_start": list(range(0, len(dataset), _PACK_BATCH_ROWS))})
     num_proc = max(1, min(num_proc, len(batch_starts)))  # no idle worker, and no datasets warning about one
     pack = functools.partial(
-        _pack_batches, rows=documents.with_format("arrow"), seq_length=seq_length, strategy=strategy
+        _pack_batches, rows=documents.with_format("arrow"), seq_length=seq_length, strategy=strategy, bitset=bitset
     )
     if _maps_in_workers(num_proc):
         pack = _PickledOnceCallable(pack, None, cache_file_name)
