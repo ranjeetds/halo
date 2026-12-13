@@ -88,6 +88,7 @@ extra:
   binary_sha256: 2453fe119d312dd7242e32d276ef9bb58a9f9ea5e0cfff16425e4e2a0a6fcaa1
   complementary_spark_command: sh -c 'set -eu; unset HALO_X_BFD_BITSET; export HALO_X5_LOCAL_MAP_PAYLOAD=0 HALO_X_TOKEN_BUFFER=auto HALO_X_TOKEN_BUFFER_LIB="$PWD/competition/genesis/x-opt/native.so"; exec python scripts/benchmarks/reference/compare.py measure muse-spark-open-data-processing-cpu16 --root "$(mktemp -d)"'
 result:
+  seed: null
   metric: text-tokens per second over the whole pinned text sample, on 16 pinned CPUs
   unit: text-tokens/s
   repeats: 3
