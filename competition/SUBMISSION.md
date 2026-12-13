@@ -1,27 +1,31 @@
 # GENESIS · opt-gpt-oss
 
-Branch `opt-gpt-oss` in the participant's public fork.
+Team lead: @ranjeetds. Solo submission on public branch `opt-gpt-oss`.
 
-Team lead and solo participant: @ranjeetds. The participant acknowledgment is recorded on the registered private competition branch.
+## What changed
 
-## Selected evidence
+The selected implementation reads UTF-8 text from Arrow buffers and writes token IDs directly into a contiguous output buffer. After normalization and pre-tokenization, byte-pair encoding emits IDs without building a full token alignment for each input. The native path runs only for supported tokenizer configurations. Other configurations use Halo's original path. Packing is unchanged.
 
-Source revision `e570272c9a5777bbed7a9e95a35044bab8dcbc84` on official base `b33183caa566f75af85d7d9d71b53f28ac91bd47`. The exact model and reference row are `openai/gpt-oss-20b` and `gpt-oss-20b-tokenization-cpu16`.
+## Selected result
 
-Baseline 2714332.6 and candidate 3678672.1 text-tokens/s over 3 measured repeats. See the manifest and its linked receipts for the scope, checks and limitations.
+Measured production revision `31a83cdeab74b8d068289bbc1167e2116410054b` against `b33183caa566f75af85d7d9d71b53f28ac91bd47` on `gpt-oss-20b-tokenization-cpu16`. The benchmark used `openai/gpt-oss-20b` at `6cee5e81ee83917806bbde320786a8fb61efebee` and the FineWeb-Edu `sample-10BT` subset.
+
+On 16 pinned CPUs, throughput rose from 1,401,675.3 to 2,751,523.1 text-tokens/s (+96.30%). Median time from launch to exit fell from 106.0 to 67.0 seconds. The kit discarded one warm-up per side and measured three interleaved launches per side. Inputs, ordered batch digests, cold launches and whole-launch checks passed. These measurements cover CPU tokenization and launch time only.
 
 ## Reproduction
 
+Use Halo 1.3.0 on Linux x86-64. Run this command from the repository root on each revision. The candidate loads the bundled library during preparation.
+
 ```bash
-python scripts/benchmarks/reference/compare.py measure gpt-oss-20b-tokenization-cpu16 --root "$(mktemp -d)"
+sh -c 'unset HALO_X_TOKEN_BUFFER HALO_X_TOKEN_BUFFER_LIB HALO_X_BFD_BITSET; export HALO_X_TOKEN_BUFFER=ids HALO_X_TOKEN_BUFFER_LIB="$PWD/competition/genesis/x-opt/native.so"; exec python scripts/benchmarks/reference/compare.py measure gpt-oss-20b-tokenization-cpu16 --timeout 225 --root "$(mktemp -d)"'
 ```
 
-## Attribution and platforms
+[Selected official receipt](genesis/x-opt/gpt-oss-20b-tokenization-cpu16.json) · [Build instructions and notices](genesis/x-opt/build/README.md)
 
-Halo and its official benchmark are upstream White Circle work. Model and dataset versions are pinned in the official reference row, under their respective upstream terms. Halo license notices are preserved. Coding agent: Codex (GPT-6).
+## Attribution and limits
 
-Modal ran the official CPU16 comparisons, with interleaved repetitions and digests, and the native gang-scheduled two-node tests.
+Hugging Face Jobs hosted the selected CPU16 work. Modal supported earlier comparisons. White Circle supplied Halo and its reference kit. The shared Qwen and GPT-OSS implementation builds on [Hugging Face Tokenizers 0.23.1](https://github.com/huggingface/tokenizers/tree/v0.23.1) under Apache-2.0. The native path requires a compatible tokenizer and library. The submission makes no claim about GPU training speed.
 
-### Official CPU allocation
+## Acknowledgment
 
-Modal CPU-only x86_64 allocation, vendor ID AuthenticAMD, 16 vCPUs and 16 map workers. Recorded CPU affinity [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]. Python 3.12.3, datasets 5.0.1, PyArrow 24.0.0, tokenizers 0.23.1, transformers 5.24.1. Physical SKU was unavailable. See competition/e020-evidence/stock/cpu.txt and result.json.
+- Rules read and accepted by: @ranjeetds, 2026-12-05

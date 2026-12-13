@@ -14,6 +14,7 @@ run:
   gpus: 1
   minutes: 1.116667
 result:
+  seed: null
   metric: text-tokens per second over the whole pinned text sample, on 16 pinned CPUs
   unit: text-tokens/s
   repeats: 3
@@ -70,7 +71,7 @@ trajectories:
 - https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/ffad50a8a93c8635525193c76f72dcb45b7f1b73/recovery/cpu.tar.gz
 - https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/0ef5ab74aa043e431b5a4e6b777fbfecbe379081/recovery/preparation.tar.gz
 - https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/b5fa8bee3eb5cd30347db3c90d0be2b570a20cb2/final-context/preparation.tar.gz
-builds_on: []
+builds_on: ["https://github.com/huggingface/tokenizers/tree/v0.23.1"]
 writeup: https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-gpt-oss
 artifacts:
 - competition/e020-evidence/cross-host.jsonl
@@ -109,8 +110,7 @@ agents:
   model: gpt-6.2-sol
 notes: Selected measurements use exact Halo 1.3.0 CPU16 source and a fresh paired launch. Existing historical results remain
   in the repository.
-limitations: The CPU phase measurements do not estimate end-to-end training speed. The successor needs its own approved public
-  writeup revision.
+limitations: The CPU phase measurements do not estimate end-to-end training speed.
 extra:
   model: openai/gpt-oss-20b
   model_revision: 6cee5e81ee83917806bbde320786a8fb61efebee
