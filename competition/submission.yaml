@@ -15,17 +15,17 @@
     "minutes": 0.4633333333333333
   },
   "result": {
-    "metric": "input rows per second over the whole pinned sample on 16 pinned CPUs",
+    "metric": "rows per second over the whole pinned text sample, on 16 pinned CPUs",
     "unit": "rows/s",
     "repeats": 5,
-    "baseline": 3255.844240411539,
-    "value": 7652.86599831637,
-    "conditions": "CPU16 packed preparation, five measured cold launches per arm plus discarded warmups. All official checks and packed IPC byte parity passed.",
+    "baseline": 3255.8,
+    "value": 7652.9,
+    "conditions": "reference row nemotron-3.5-lightning-data-processing-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 5 interleaved repeats per side, base b33183caa566f75af85d7d9d71b53f28ac91bd47, gain 2.3505 (+135.05%): the geometric mean of the speedups of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the head's warm-up launch: whole sample 49.2/27.8, 30.9. Seconds the head's median saves in the clock and from launch to exit: whole sample 17.6/21.4. The head's warm-up launch in the clock over its measured median: whole sample 1.11. CPU seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.71/0.59 by process tree, -/- by cgroup.",
     "points": [
       {
         "label": "whole sample",
-        "baseline": 3255.844240411539,
-        "value": 7652.86599831637
+        "baseline": 3255.8,
+        "value": 7652.9
       }
     ],
     "seed": null
@@ -71,7 +71,9 @@
     "https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/0ef5ab74aa043e431b5a4e6b777fbfecbe379081/recovery/preparation.tar.gz",
     "https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/b5fa8bee3eb5cd30347db3c90d0be2b570a20cb2/final-context/preparation.tar.gz"
   ],
-  "builds_on": [],
+  "builds_on": [
+    "https://github.com/huggingface/tokenizers/tree/v0.23.1"
+  ],
   "writeup": "https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-nemotron",
   "artifacts": [
     "competition/genesis/x9/nemotron/verified.json",
