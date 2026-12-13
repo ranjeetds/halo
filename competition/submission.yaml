@@ -1,86 +1,86 @@
-{
-  "schema": 1,
-  "track": "opt-meta",
-  "partner_tracks": [
-    "modal"
-  ],
-  "title": "Guarded native preparation for Muse Spark Open and Glimmer",
-  "description": "Accelerate packed preparation for Muse Spark Open with guarded row acceptance, while preserving the Glimmer tokenizer path.",
-  "base_commit": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
-  "run": {
-    "command": "sh -c 'set -eu; unset HALO_X_BFD_BITSET; export HALO_X5_LOCAL_MAP_PAYLOAD=0 HALO_X_TOKEN_BUFFER=auto HALO_X_TOKEN_BUFFER_LIB=\"$PWD/competition/genesis/x-opt/native.so\"; exec python scripts/benchmarks/reference/compare.py measure muse-spark-open-data-processing-cpu16 --root \"$(mktemp -d)\"'",
-    "config": "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml",
-    "hardware": "",
-    "gpus": 1,
-    "minutes": 0.5483333333333333
-  },
-  "result": {
-    "metric": "input rows per second over the whole pinned sample on 16 pinned CPUs",
-    "unit": "rows/s",
-    "repeats": 3,
-    "baseline": 3066.3559425978165,
-    "value": 5899.705014749263,
-    "conditions": "Muse Spark Open CPU16. Three measured cold launches per side on the same host and one discarded warmup per side. Compared against the official base. Official checks and exact packed Arrow IPC passed.",
-    "points": [
-      {
-        "label": "whole sample",
-        "baseline": 3066.3559425978165,
-        "value": 5899.705014749263
-      }
-    ],
-    "seed": null
-  },
-  "optimization": {
-    "category": "data-processing",
-    "dataset": "HuggingFaceFW/fineweb-edu",
-    "subset": "sample-10BT",
-    "dataset_reason": "",
-    "post": ""
-  },
-  "finetune": {
-    "checkpoint": "",
-    "recipe": "",
-    "command": "",
-    "dataset": "",
-    "dataset_code": "",
-    "generated_with": [],
-    "eval_command": "",
-    "eval_data": "",
-    "post": ""
-  },
-  "partner": {
-    "used": "Modal ran the official CPU16 comparisons, with interleaved repetitions and digests, and the native gang-scheduled two-node tests.",
-    "url": "",
-    "video": ""
-  },
-  "final_review": true,
-  "trajectories": [
-    "https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/bf3e98cba18dc2aef0017c8d94bef7d1fa464991/genesis-opt-meta-trajectory.tar.gz"
-  ],
-  "builds_on": [],
-  "writeup": "https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-meta",
-  "artifacts": [
-    "competition/genesis/final-meta/glimmer/result.json",
-    "competition/genesis/final-meta/incumbent-comparisons.json",
-    "competition/genesis/final-meta/selection.json",
-    "competition/genesis/final-meta/source-identity.json",
-    "competition/genesis/final-meta/spark/result.json"
-  ],
-  "agents": [
-    {
-      "name": "Codex",
-      "model": "gpt-6.2-sol"
-    }
-  ],
-  "notes": "Spark is primary. The same measured source passed the complementary Glimmer row. See the receipts for the exact kit checks and the separate incumbent comparisons.",
-  "limitations": "Single qualification host. Earlier paired native screens also compared with the incumbent. The historic +102.63% result used a different source tree and host. Organizer phase shares are unknown.",
-  "extra": {
-    "measured_production_revision": "03cc6c3df66b3a444493734c8e54dde904c60b1f",
-    "complementary_glimmer_command": "sh -c 'set -eu; unset HALO_X_BFD_BITSET; export HALO_X5_LOCAL_MAP_PAYLOAD=0 HALO_X_TOKEN_BUFFER=auto HALO_X_TOKEN_BUFFER_LIB=\"$PWD/competition/genesis/x-opt/native.so\"; exec python scripts/benchmarks/reference/compare.py run muse-glimmer-30b-tokenization-cpu16 --base b33183caa566f75af85d7d9d71b53f28ac91bd47 --repeats 3 --root \"$(mktemp -d)\"'",
-    "complementary_glimmer_receipt_sha256": "15f423e58fcb7882a39802b21fb10ed35da80bddbbd16ce40f89326522e0adea",
-    "model": "unsloth/Muse-Spark-Open-816B-A42B",
-    "model_revision": "49cade7b0c6ed297f0434229ac67eea5f9ae1220",
-    "reference_row": "muse-spark-open-data-processing-cpu16",
-    "measured_production_tree": "62ea59c6442b83f194f81687702f702237756f33"
-  }
-}
+schema: 1
+track: opt-meta
+partner_tracks:
+- modal
+title: Isolated regex spans for Muse Glimmer and Spark
+description: Consume original regex boundaries in Rust and feed byte-level text directly into the existing BPE ID path. Keep added-token handling, fallback routing and packed order.
+base_commit: b33183caa566f75af85d7d9d71b53f28ac91bd47
+run:
+  command: sh -c 'set -eu; unset HALO_X_BFD_BITSET; export HALO_X5_LOCAL_MAP_PAYLOAD=0 HALO_X_TOKEN_BUFFER=auto HALO_X_TOKEN_BUFFER_LIB="$PWD/competition/genesis/x-opt/native.so"; exec python scripts/benchmarks/reference/compare.py measure muse-glimmer-30b-tokenization-cpu16 --root "$(mktemp -d)"'
+  config: scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml
+  hardware: ''
+  gpus: 1
+  minutes: 0.8450000000000001
+optimization:
+  category: tokenization
+  dataset: HuggingFaceFW/fineweb-edu
+  subset: sample-10BT
+  dataset_reason: ''
+  post: ''
+finetune:
+  checkpoint: ''
+  recipe: ''
+  command: ''
+  dataset: ''
+  dataset_code: ''
+  generated_with: []
+  eval_command: ''
+  eval_data: ''
+  post: ''
+partner:
+  used: HF Jobs ran the selected CPU16 row and its independent repeat. Modal ran the earlier CPU16 incumbent comparison (three measured repeats per side) used to guide this replacement. No Modal performance attribution for the new row.
+  url: https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-meta
+  video: ''
+final_review: false
+trajectories:
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/bf3e98cba18dc2aef0017c8d94bef7d1fa464991/genesis-opt-meta-trajectory.tar.gz
+- competition/genesis/omega/span-session.tar.gz
+builds_on:
+- https://github.com/huggingface/tokenizers/tree/v0.23.1
+- https://github.com/ranjeetds/halo/tree/4964c941f50ce2c6a62e5ddbf1f0ffef37f4475d
+writeup: https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-meta
+artifacts:
+- competition/genesis/omega/differential.py
+- competition/genesis/omega/differential.txt
+- competition/genesis/omega/span-kit-glimmer/report.txt
+- competition/genesis/omega/span-kit-glimmer/result.json
+- competition/genesis/omega/span-kit-spark/report.txt
+- competition/genesis/omega/span-kit-spark/result.json
+- competition/genesis/omega/span-repeat-glimmer/report.txt
+- competition/genesis/omega/span-repeat-glimmer/result.json
+- competition/genesis/omega/span-repeat-spark/report.txt
+- competition/genesis/omega/span-repeat-spark/result.json
+agents:
+- name: Codex
+  model: gpt-6.2-sol
+- name: Codex
+  model: gpt-6.3-astra
+notes: One shared implementation for opt-meta and opt-mistral. Primary numbers are the initial complete report. Raw receipts retain full precision. Existing trajectories cover earlier work. The supplement contains eight scoped original coding calls and omits unrelated activity and private outputs.
+limitations: CPU16 only. Physical CPU models and organizer phase weights are unknown. Independent allocations varied. No GPU result applies to this tree.
+extra:
+  model: meta-models/Muse-Glimmer-30B
+  model_revision: 1297fd7dfeac4598948a5d15886968435c81c2b7
+  reference_row: muse-glimmer-30b-tokenization-cpu16
+  measured_production_revision: 13816fb7161cd906c768b17406ccb18b58e76218
+  measured_production_tree: cacc7ee43cb3e48c6690fbc07685845971536316
+  binary_sha256: 2453fe119d312dd7242e32d276ef9bb58a9f9ea5e0cfff16425e4e2a0a6fcaa1
+  complementary_spark_command: sh -c 'set -eu; unset HALO_X_BFD_BITSET; export HALO_X5_LOCAL_MAP_PAYLOAD=0 HALO_X_TOKEN_BUFFER=auto HALO_X_TOKEN_BUFFER_LIB="$PWD/competition/genesis/x-opt/native.so"; exec python scripts/benchmarks/reference/compare.py measure muse-spark-open-data-processing-cpu16 --root "$(mktemp -d)"'
+result:
+  metric: text-tokens per second over the whole pinned text sample, on 16 pinned CPUs
+  unit: text-tokens/s
+  repeats: 3
+  baseline: 1469998.1
+  value: 4739038.5
+  conditions: 'reference row muse-glimmer-30b-tokenization-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map
+    workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 3 interleaved
+    repeats per side, base b33183caa566f75af85d7d9d71b53f28ac91bd47, gain 3.2238 (+222.38%): the geometric mean of the speedups
+    of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every
+    repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the
+    head''s warm-up launch: whole sample 102.8/50.7, 53.3. Seconds the head''s median saves in the clock and from launch to
+    exit: whole sample 47.4/52.1. The head''s warm-up launch in the clock over its measured median: whole sample 1.07. CPU
+    seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.64/0.46 by process tree, -/- by cgroup.'
+  points:
+  - label: whole sample
+    baseline: 1469998.1
+    value: 4739038.5
+

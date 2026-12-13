@@ -1,25 +1,37 @@
 # GENESIS · opt-meta
 
-Public submission branch `ranjeetds/halo:opt-meta`. Team lead: @ranjeetds. The participant acknowledgment is recorded in the private repository.
+Team lead: @ranjeetds. Solo entry on the public branch opt-meta. The participant acknowledgment remains on the registered private branch.
 
-Capability-based routing preserves template-sensitive tokenization. Spark's ID-preserving ByteLevel backend uses the guarded native IDs path and file-backed worker callback. Glimmer's BOS-inserting template keeps the stock tokenizer path within the same source tree.
+Consume original regex boundaries in Rust and feed byte-level text directly into the existing BPE ID path. Keep added-token handling, fallback routing and packed order.
 
-- **Primary Spark CPU16** · 3,066.36 to 5,899.71 rows/s (**+92.40%**) against the official base. Median whole launch 50.0 to 32.9 seconds. Model `unsloth/Muse-Spark-Open-816B-A42B` at `49cade7b0c6ed297f0434229ac67eea5f9ae1220`.
-- **Complementary Glimmer CPU16** · 3,882,783.43 to 5,279,936.84 text-tokens/s (**+35.98%**) against the official base. Model `meta-models/Muse-Glimmer-30B` at `1297fd7dfeac4598948a5d15886968435c81c2b7`.
-- Both rows used the unchanged official kit, three repeats per side and one discarded warmup per side. The run verified exact Spark packed Arrow bytes and Glimmer ordered tokenization.
-- Spark was **+9.86%** over one incumbent launch on the same qualification host. The earlier two paired native screens measured **+8.24%** and **+14.77%** versus the incumbent. The historical **+102.63%** belongs to measured revision `eaed9b9a2e274bc8848b4e10091d86f802d21d65` on a separate host. Organizer-measured phase shares are unavailable.
+## Measurements
 
-Measured revision `03cc6c3df66b3a444493734c8e54dde904c60b1f` and tree `62ea59c6442b83f194f81687702f702237756f33`. [Primary receipt](genesis/final-meta/spark/result.json), [complementary receipt](genesis/final-meta/glimmer/result.json), and [source identity](genesis/final-meta/source-identity.json).
+- Initial muse-glimmer-30b-tokenization-cpu16 · 1,469,998.1 → 4,739,038.5 text-tokens/s (+222.38%).
+- Confirmation muse-glimmer-30b-tokenization-cpu16 · 1,333,519.7 → 4,503,204.1 text-tokens/s (+237.69%).
 
-## Reproduce
+Same-host paired ratios against the incumbent in reverse orders were 2.063× and 2.566×.
 
-Run from the submission checkout in Halo's pinned 1.3.0 environment on an x86-64 CPU16 host.
-
-```sh
-sh -c 'set -eu; unset HALO_X_BFD_BITSET; export HALO_X5_LOCAL_MAP_PAYLOAD=0 HALO_X_TOKEN_BUFFER=auto HALO_X_TOKEN_BUFFER_LIB="$PWD/competition/genesis/x-opt/native.so"; exec python scripts/benchmarks/reference/compare.py run muse-spark-open-data-processing-cpu16 --base b33183caa566f75af85d7d9d71b53f28ac91bd47 --repeats 3 --root "$(mktemp -d)"'
-sh -c 'set -eu; unset HALO_X_BFD_BITSET; export HALO_X5_LOCAL_MAP_PAYLOAD=0 HALO_X_TOKEN_BUFFER=auto HALO_X_TOKEN_BUFFER_LIB="$PWD/competition/genesis/x-opt/native.so"; exec python scripts/benchmarks/reference/compare.py run muse-glimmer-30b-tokenization-cpu16 --base b33183caa566f75af85d7d9d71b53f28ac91bd47 --repeats 3 --root "$(mktemp -d)"'
+```bash
+sh -c 'set -eu; unset HALO_X_BFD_BITSET; export HALO_X5_LOCAL_MAP_PAYLOAD=0 HALO_X_TOKEN_BUFFER=auto HALO_X_TOKEN_BUFFER_LIB="$PWD/competition/genesis/x-opt/native.so"; exec python scripts/benchmarks/reference/compare.py measure muse-glimmer-30b-tokenization-cpu16 --root "$(mktemp -d)"'
 ```
+
+- Initial muse-spark-open-data-processing-cpu16 · 1,325.2 → 3,020.2 rows/s (+127.90%).
+- Confirmation muse-spark-open-data-processing-cpu16 · 1,291.8 → 3,611.2 rows/s (+179.55%).
+
+Same-host paired ratios against the incumbent in reverse orders were 1.440× and 1.589×.
+
+```bash
+sh -c 'set -eu; unset HALO_X_BFD_BITSET; export HALO_X5_LOCAL_MAP_PAYLOAD=0 HALO_X_TOKEN_BUFFER=auto HALO_X_TOKEN_BUFFER_LIB="$PWD/competition/genesis/x-opt/native.so"; exec python scripts/benchmarks/reference/compare.py measure muse-spark-open-data-processing-cpu16 --root "$(mktemp -d)"'
+```
+
+## Source and correctness
+
+Measured revision 13816fb7161cd906c768b17406ccb18b58e76218, tree cacc7ee43cb3e48c6690fbc07685845971536316. Use Halo 1.3.0 on x86-64 with 16 pinned workers. The command runs on base b33183caa566f75af85d7d9d71b53f28ac91bd47 and head. The kit and row files are unchanged. The library loads inside preparation. Its independent rebuild and selected binary both hash to 2453fe119d312dd7242e32d276ef9bb58a9f9ea5e0cfff16425e4e2a0a6fcaa1. Source, notices, lockfile and BUILD.sh are in competition/genesis/x-opt/build.
+
+The direct path requires isolated, non-inverted Split followed by ByteLevel without prefix insertion or a second regex. Other configurations use the original path. Glimmer omits BOS only under the original add_special_tokens=False contract. We compared 12,112 token sequences and checked ordered official digests. Neither IPC byte parity nor GPU acceleration is claimed here.
+
+One shared implementation for opt-meta and opt-mistral. Primary numbers are the initial complete report. Raw receipts retain full precision. Existing trajectories cover earlier work. The supplement contains eight scoped original coding calls and omits unrelated activity and private outputs.
 
 ## Platforms used
 
-Modal supplied one 16-core host for the two official rows, including 12 measured launches and four discarded warmups, plus two incumbent controls. White Circle supplies Halo and the kit. Hugging Face hosts FineWeb-Edu and the pinned model tokenizers. The native source, dependency lock, offline build and notices are in `competition/genesis/x-opt/build`. Codex assisted the work.
+HF Jobs ran the selected CPU16 row and its independent repeat. Modal ran the earlier CPU16 incumbent comparison (three measured repeats per side) used to guide this replacement. No Modal performance attribution for the new row. Hugging Face supplies the reference dataset and tokenizer assets. The kit runs three measured cold launches per side plus one warmup per side. Tokenizers 0.23.1 supplies the regex, byte mapping and BPE implementation. Codex assisted implementation and verification.
