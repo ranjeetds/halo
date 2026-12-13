@@ -59,6 +59,9 @@ trajectories:
 - https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/6410dda120376a143db477f107febfd6f9974479/supplements/native-buffer.tar.gz
 - https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/6410dda120376a143db477f107febfd6f9974479/supplements/guarded.tar.gz
 - https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/6410dda120376a143db477f107febfd6f9974479/supplements/reproduction.tar.gz
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/c4cc815c11b4903ba49557e18510c7e6387c8c0b/supplements/early-cpu.tar.gz
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/c4cc815c11b4903ba49557e18510c7e6387c8c0b/supplements/execution-history.tar.gz
+- https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/c4cc815c11b4903ba49557e18510c7e6387c8c0b/supplements/diagnostic-history.tar.gz
 builds_on: []
 writeup: https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-gpt-oss
 artifacts:
