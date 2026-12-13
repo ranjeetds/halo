@@ -14,6 +14,7 @@ run:
   hardware: ''
   minutes: 1.346667
 result:
+  seed: null
   metric: text-tokens per second over the whole pinned text sample, on 16 pinned CPUs
   unit: text-tokens/s
   repeats: 3
@@ -73,7 +74,7 @@ trajectories:
 - https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/a8aa647f60d44fb4acb68c80c5830fb723f87956/recovery/training.tar.gz
 - https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/b5fa8bee3eb5cd30347db3c90d0be2b570a20cb2/final-context/preparation.tar.gz
 - https://huggingface.co/datasets/Ranjeet/genesis-cpu-optimization-trajectories/resolve/747804ee9cb8732d59afe6ac46fbc9ac548c474f/final-context/execution.tar.gz
-builds_on: []
+builds_on: ["https://github.com/huggingface/tokenizers/tree/v0.23.1"]
 writeup: https://huggingface.co/spaces/Ranjeet/genesis-competition-writeups#opt-hf
 artifacts:
 - competition/e014-independent/cold-reproduce.json
@@ -109,8 +110,7 @@ agents:
   model: gpt-6.2-sol
 notes: Selected measurements use exact Halo 1.3.0 CPU16 source and a fresh paired launch. Existing historical results remain
   in the repository.
-limitations: The CPU phase measurements do not estimate end-to-end training speed. The successor needs its own approved public
-  writeup revision.
+limitations: The CPU phase measurements do not estimate end-to-end training speed.
 extra:
   model: Qwen/Qwen3-4B-Instruct-2507
   reference_row: qwen3-4b-tokenization-cpu16

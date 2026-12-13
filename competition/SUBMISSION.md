@@ -1,27 +1,31 @@
 # GENESIS · opt-hf
 
-Branch `opt-hf` in the participant's public fork.
+Team lead: @ranjeetds. Solo submission on public branch `opt-hf`.
 
-Team lead and solo participant: @ranjeetds. The participant acknowledgment is recorded on the registered private competition branch.
+## What changed
 
-## Selected evidence
+The selected implementation reads UTF-8 text from Arrow buffers and writes token IDs directly into a contiguous output buffer. After normalization and pre-tokenization, byte-pair encoding emits IDs without building a full token alignment for each input. The native path runs only for supported tokenizer configurations. Other configurations use Halo's original path. Packing is unchanged.
 
-Source revision `cc1d279c189aa3c303fbc07420a7448a96a9adcf` on official base `b33183caa566f75af85d7d9d71b53f28ac91bd47`. The exact model and reference row are `Qwen/Qwen3-4B-Instruct-2507` and `qwen3-4b-tokenization-cpu16`.
+## Selected result
 
-Baseline 3161640.1 and candidate 3598997.0 text-tokens/s over 3 measured repeats. See the manifest and its linked receipts for the scope, checks and limitations.
+Measured production revision `367d421966dd37a0fb294e47bf9abc7b8ce6128e` against `b33183caa566f75af85d7d9d71b53f28ac91bd47` on `qwen3-4b-tokenization-cpu16`. The benchmark used `Qwen/Qwen3-4B-Instruct-2507` at `cdbee75f17c01a7cc42f958dc650907174af0554` and the FineWeb-Edu `sample-10BT` subset.
+
+On 16 pinned CPUs, throughput rose from 1,084,830.6 to 2,057,883.7 text-tokens/s (+89.70%). Median time from launch to exit fell from 127.3 to 80.8 seconds. The kit discarded one warm-up per side and measured three interleaved launches per side. Inputs, ordered batch digests, cold launches and whole-launch checks passed. These measurements cover CPU tokenization and launch time only.
 
 ## Reproduction
 
+Use Halo 1.3.0 on Linux x86-64. Run this command from the repository root on each revision. The candidate loads the bundled library during preparation.
+
 ```bash
-python scripts/benchmarks/reference/compare.py measure qwen3-4b-tokenization-cpu16 --root "$(mktemp -d)"
+sh -c 'unset HALO_X_TOKEN_BUFFER HALO_X_TOKEN_BUFFER_LIB HALO_X_BFD_BITSET; export HALO_X_TOKEN_BUFFER=ids HALO_X_TOKEN_BUFFER_LIB="$PWD/competition/genesis/x-opt/native.so"; exec python scripts/benchmarks/reference/compare.py measure qwen3-4b-tokenization-cpu16 --timeout 225 --root "$(mktemp -d)"'
 ```
 
-## Attribution and platforms
+[Selected official receipt](genesis/x-opt/qwen3-4b-tokenization-cpu16.json) · [Build instructions and notices](genesis/x-opt/build/README.md)
 
-Halo and its official benchmark are upstream White Circle work. Model and dataset versions are pinned in the official reference row, under their respective upstream terms. Halo license notices are preserved. Coding agent: Codex (GPT-6).
+## Attribution and limits
 
-Modal ran the CPU16 reference confirmation on isolated 16-core workers, with interleaved base and candidate processes and recorded digests and launch checks.
+Hugging Face Jobs hosted the selected CPU16 work. Modal supported earlier comparisons. White Circle supplied Halo and its reference kit. The shared Qwen and GPT-OSS implementation builds on [Hugging Face Tokenizers 0.23.1](https://github.com/huggingface/tokenizers/tree/v0.23.1) under Apache-2.0. The native path requires a compatible tokenizer and library. The submission makes no claim about GPU training speed.
 
-### Official CPU allocation
+## Acknowledgment
 
-CPU-only allocation. See every official result and confirmation under competition/e010-evidence. Modal CPU-only x86_64 allocation, vendor ID AuthenticAMD, 16 vCPUs and 16 map workers. Recorded CPU affinity [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]. Python 3.12.3, datasets 5.0.1, PyArrow 24.0.0, tokenizers 0.23.1, transformers 5.24.1. Physical SKU was unavailable. See competition/e014-independent/cpu.txt and result.json.
+- Rules read and accepted by: @ranjeetds, 2026-12-05
